@@ -174,7 +174,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     <div>
       <label htmlFor={`f-${id}`} className="text-sm font-semibold text-navy">{label}</label>
       {children}
-      {error ? <p id={`e-${id}`} className="mt-2 text-sm text-destructive">{error}</p> : hint ? <p className="mt-2 text-sm text-copper">{hint}</p> : null}
+      {error ? <p id={`e-${id}`} className="mt-2 text-sm text-destructive">{error}</p> : hint ? <p className="mt-2 text-sm text-copper-ink">{hint}</p> : null}
     </div>
   );
 }

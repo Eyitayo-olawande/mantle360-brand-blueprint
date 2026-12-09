@@ -35,5 +35,5 @@ use the editor.
 - Page content lives in src/content/*.ts; company facts left null in src/content/company.ts hide their sections. Why: facts arrive later.
 - Resources are read only through src/lib/cms (getResources/getResource), shaped like a Strapi collection. Why: Strapi will replace the local adapter.
 - Demo requests go through the submitDemoRequest server function (service role insert); the demo_requests table has no public policies. Why: server-side validation and spam checks.
-- Product visuals are SVG/HTML mockups wrapped in UIFrame, always labelled "Representative interface". Why: no real screenshots yet; never imply real data.
+- Product visuals use supplied genuine screenshots through ProductVisual; any future illustrative SVG/HTML mockups stay wrapped in UIFrame and labelled "Representative interface". Why: show the real product where available without implying invented data or workflows.
 - Analytics events go through track() in src/lib/analytics.ts. Why: provider not chosen yet.

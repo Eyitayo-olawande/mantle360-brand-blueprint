@@ -43,11 +43,11 @@ function IndustryPage() {
         </div>
       </Section>
       <Section tone="ivory">
-        <Eyebrow>Use cases</Eyebrow>
+        <Eyebrow>Potential applications</Eyebrow>
         <ol className="mt-10 grid gap-px bg-navy/15 md:grid-cols-3">
           {ind.useCases.map((u, i) => (
             <Reveal as="li" key={u.title} delay={i * 80} className="bg-background p-8">
-              <p className="font-mono text-xs text-copper">0{i + 1}</p>
+              <p className="font-mono text-xs text-copper-ink">0{i + 1}</p>
               <p className="mt-6 text-xl font-semibold tracking-tight text-navy">{u.title}</p>
               <p className="mt-3 leading-relaxed text-muted-foreground">{u.body}</p>
             </Reveal>
@@ -60,7 +60,7 @@ function IndustryPage() {
           {caps.map((c) => (
             <li key={c.id} className="border-b border-navy/15">
               <Link to="/platform/$capability" params={{ capability: c.id }} className="group grid gap-2 py-6 md:grid-cols-[4rem_12rem_minmax(0,1fr)] md:items-baseline">
-                <span className="font-mono text-xs text-copper">{c.index}</span>
+                <span className="font-mono text-xs text-copper-ink">{c.index}</span>
                 <span className="text-xl font-semibold text-navy group-hover:text-primary">{c.name}</span>
                 <span className="text-muted-foreground">{c.short}</span>
               </Link>

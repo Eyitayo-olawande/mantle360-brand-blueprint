@@ -76,6 +76,8 @@
   --color-teal: var(--teal);
   --color-teal-bright: var(--teal-bright);
   --color-copper: var(--copper);
+  --color-copper-ink: var(--copper-ink);
+  --color-copper-bright: var(--copper-bright);
   --color-ivory: var(--ivory);
   --color-mist: var(--mist);
   --color-slate: var(--slate);
@@ -91,6 +93,8 @@
   --teal: oklch(0.47 0.08 186);
   --teal-bright: oklch(0.68 0.09 186);
   --copper: oklch(0.64 0.085 58);
+  --copper-ink: oklch(0.5145 0.0793 56.55);
+  --copper-bright: oklch(0.6876 0.0852 59.65);
   --ivory: oklch(0.965 0.007 85);
   --mist: oklch(0.932 0.007 180);
   --slate: oklch(0.53 0.025 250);

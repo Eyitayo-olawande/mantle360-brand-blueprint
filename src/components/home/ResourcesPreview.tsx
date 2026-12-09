@@ -19,7 +19,7 @@ export function ResourcesPreview({ items }: { items: Resource[] }) {
             <svg aria-hidden viewBox="0 0 400 400" className="absolute -right-24 -top-24 size-[28rem] text-navy-foreground/[0.07] transition-transform duration-1000 group-hover:rotate-12">
               {[60, 110, 160, 190].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="currentColor" />)}
             </svg>
-            <p className="text-label relative text-copper">{featured.format} · {featured.category}</p>
+            <p className="text-label relative text-copper-bright">{featured.format} · {featured.category}</p>
             <div className="relative">
               <p className="text-h2 max-w-xl">{featured.title}</p>
               <p className="mt-4 max-w-md text-navy-foreground/70">{featured.excerpt}</p>
@@ -30,7 +30,7 @@ export function ResourcesPreview({ items }: { items: Resource[] }) {
         <div className="grid gap-px lg:col-span-5">
           {rest.slice(0, 3).map((r) => (
             <Link key={r.slug} to="/resources/$slug" params={{ slug: r.slug }} className="group flex flex-col justify-between bg-background p-7 transition-colors hover:bg-card">
-              <p className="text-label text-muted-foreground"><span className="text-copper">{r.format}</span> · {r.category}</p>
+              <p className="text-label text-muted-foreground"><span className="text-copper-ink">{r.format}</span> · {r.category}</p>
               <p className="mt-6 text-xl font-semibold leading-snug tracking-tight text-navy group-hover:text-primary">{r.title}</p>
             </Link>
           ))}

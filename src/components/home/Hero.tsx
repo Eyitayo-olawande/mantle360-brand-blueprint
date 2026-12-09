@@ -12,14 +12,14 @@ export function Hero() {
           </p>
           <h1 id="hero-title" className="text-display mt-8 text-navy">
             Your organization knows more than its systems can{" "}
-            <em className="font-medium italic text-copper">remember.</em>
+            <em className="font-medium italic text-copper-ink">remember.</em>
           </h1>
           <p className="text-lead mt-8 max-w-[38rem] text-muted-foreground">
             Mantle360 helps organizations preserve institutional knowledge, develop people, strengthen accountability and gain visibility into organizational capability.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <CtaLink to="/platform">Explore Mantle360</CtaLink>
-            <CtaLink to="/demo" variant="outline">Book a Demonstration</CtaLink>
+            <CtaLink to="/demo">Book a Demonstration</CtaLink>
+            <CtaLink to="/platform" variant="outline">Explore the Platform</CtaLink>
           </div>
         </div>
         <div className="mx-auto w-full max-w-[34rem] lg:col-span-5 lg:max-w-none">
@@ -30,7 +30,7 @@ export function Hero() {
         <div className="grid grid-cols-2 border-t border-border py-6 text-sm text-muted-foreground md:grid-cols-4">
           {["Preserve knowledge", "Develop people", "Strengthen accountability", "Understand performance"].map((s, i) => (
             <p key={s} className="flex items-baseline gap-3 py-2">
-              <span className="text-label text-copper">0{i + 1}</span>
+              <span className="text-label text-copper-ink">0{i + 1}</span>
               {s}
             </p>
           ))}

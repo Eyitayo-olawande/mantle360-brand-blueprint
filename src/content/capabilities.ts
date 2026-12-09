@@ -7,6 +7,7 @@ export interface Capability {
   short: string;
   headline: string;
   does: string;
+  how: string;
   problem: string;
   value: string;
   features: { title: string; body: string }[];
@@ -24,6 +25,7 @@ export const capabilities: Capability[] = [
     short: "One trusted home for what your organization knows.",
     headline: "Institutional knowledge, organized and within reach.",
     does: "Centrally manages organizational documents, policies, procedures, guidelines and learning resources in one structured, searchable environment.",
+    how: "Administrators organize library items and set requirements by department, role level or unit; employees search the library for current guidance.",
     problem: "Critical knowledge sits in inboxes, shared drives and people's heads, so employees can't find it and it disappears when they leave.",
     value: "Employees find authoritative guidance faster, and the organization keeps what it has learned.",
     features: [
@@ -44,6 +46,7 @@ export const capabilities: Capability[] = [
     short: "Structured development, from first day to full capability.",
     headline: "Structured learning that builds real capability.",
     does: "Delivers employee onboarding, structured learning paths and departmental development, with progress tracking for every learner.",
+    how: "Administrators create department-specific learning paths, nominate employees and follow progress through a common learning journey.",
     problem: "Onboarding is inconsistent, development is ad hoc and nobody can see who has learned what.",
     value: "New employees become productive sooner and development becomes consistent and measurable.",
     features: [
@@ -64,6 +67,7 @@ export const capabilities: Capability[] = [
     short: "Know what people understand, not just what they've read.",
     headline: "Evidence of understanding and readiness.",
     does: "Evaluates general aptitude, organizational knowledge, employee understanding and readiness.",
+    how: "Administrators create assessments, set questions, pass marks and durations, assign participants and review results.",
     problem: "Completion is not comprehension. Organizations rarely know whether people actually understand what they need to.",
     value: "Leaders gain evidence of readiness and can target development where it matters.",
     features: [
@@ -84,6 +88,7 @@ export const capabilities: Capability[] = [
     short: "From distributing policies to evidencing accountability.",
     headline: "Accountability you can evidence.",
     does: "Manages policy acknowledgement, document attestation, mandatory learning and accountability evidence.",
+    how: "Required-reading rules target documents by department, role level or unit, while reports show acknowledgement status and follow-up needs.",
     problem: "Emailing a policy does not prove anyone has read, understood or accepted it.",
     value: "The organization holds a clear record of who acknowledged what, and when.",
     features: [
@@ -104,6 +109,7 @@ export const capabilities: Capability[] = [
     short: "The people behind your organization's capability.",
     headline: "Capability, managed person by person.",
     does: "Holds employee records, development assignments, learning nominations and capability management.",
+    how: "Employee records, role assignments and training nominations connect each person to the development they need, with review and approval built in.",
     problem: "Development decisions are made without a clear view of each person's role, assignments and progress.",
     value: "Managers develop people deliberately, with each employee's development in one place.",
     features: [
@@ -124,6 +130,7 @@ export const capabilities: Capability[] = [
     short: "Visibility into how your organization is really doing.",
     headline: "See capability across the whole organization.",
     does: "Gives management visibility into learning, assessments, policy acknowledgement, knowledge and capability gaps.",
+    how: "Reports bring library usage, learning completions, assessment results and acknowledgements into organization-wide and departmental views.",
     problem: "Leaders can't see learning progress, policy accountability or capability gaps until they cause problems.",
     value: "Management makes informed decisions about people, risk and development.",
     features: [

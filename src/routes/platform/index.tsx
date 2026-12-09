@@ -39,7 +39,7 @@ function PlatformPage() {
           {capabilities.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 60} className="border-b border-navy/15">
               <Link to="/platform/$capability" params={{ capability: c.id }} className="group grid gap-4 py-8 md:grid-cols-[5rem_14rem_minmax(0,1fr)_auto] md:items-baseline">
-                <span className="font-mono text-copper">{c.index}</span>
+                <span className="font-mono text-copper-ink">{c.index}</span>
                 <span className="text-h3 text-navy group-hover:text-primary">{c.name}</span>
                 <span className="text-muted-foreground">{c.does}</span>
                 <ArrowRight aria-hidden className="hidden size-5 text-primary transition-transform group-hover:translate-x-1 md:block" />

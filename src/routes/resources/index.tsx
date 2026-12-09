@@ -31,7 +31,7 @@ function ResourcesPage() {
   const items = active === "All" ? data : data.filter((r) => r.format === active);
   return (
     <>
-      <PageHero eyebrow="Resources" title="Thinking on knowledge, people and performance." lead="Articles, guides, insights, videos and product updates from Mantle360." />
+      <PageHero eyebrow="Resources" title="Thinking on knowledge, people and performance." lead="Practical perspectives on institutional knowledge, organizational learning, employee capability and policy accountability." />
       <Section tone="white">
         <nav aria-label="Filter by format" className="flex flex-wrap gap-2">
           {formats.map((f) => (
@@ -47,7 +47,7 @@ function ResourcesPage() {
             {items.map((r) => (
               <li key={r.slug} className="border-b border-navy/15">
                 <Link to="/resources/$slug" params={{ slug: r.slug }} className="group grid gap-3 py-8 md:grid-cols-[10rem_minmax(0,1fr)_8rem] md:items-baseline">
-                  <span className="text-label text-copper">{r.format}</span>
+                  <span className="text-label text-copper-ink">{r.format}</span>
                   <span>
                     <span className="text-h3 block text-navy group-hover:text-primary">{r.title}</span>
                     <span className="mt-2 block text-muted-foreground">{r.excerpt}</span>

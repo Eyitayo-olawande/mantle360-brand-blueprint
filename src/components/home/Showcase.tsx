@@ -1,69 +1,99 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { capabilities } from "@/content/capabilities";
 import { Eyebrow, Section } from "@/components/site/primitives";
-import { AssessmentScreen, ComplianceScreen, InsightsScreen, KnowledgeScreen, LearningScreen } from "@/components/mockups/Screens";
+import { ProductVisual } from "@/components/product/ProductVisual";
 import { cn } from "@/lib/utils";
-
-const journeys: { title: string; body: string; who: string; Screen: ComponentType }[] = [
-  { title: "Discover organizational knowledge", who: "Every employee", body: "Employees search one structured environment for the current procedure, policy or guideline — instead of asking around or relying on old copies.", Screen: KnowledgeScreen },
-  { title: "Assign and complete structured learning", who: "Managers and learners", body: "Learning paths take new and existing employees through what they need to know, with progress visible at every step.", Screen: LearningScreen },
-  { title: "Review and acknowledge updated policies", who: "Compliance and employees", body: "When a policy changes, employees review and acknowledge it, and the organization sees acknowledgement status by department.", Screen: ComplianceScreen },
-  { title: "Assess employee knowledge and readiness", who: "Learning and HR teams", body: "Knowledge checks and assessments show whether people understand what they've learned and are ready for what's next.", Screen: AssessmentScreen },
-  { title: "Explore organizational insights and reports", who: "Leadership", body: "Leaders see learning, assessment and acknowledgement together, and where capability gaps need attention.", Screen: InsightsScreen },
-];
 
 export function Showcase() {
   const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cap = capabilities[active] ?? capabilities[0]!;
 
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset["index"] ?? 0));
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  const ActiveScreen = journeys[active]?.Screen ?? KnowledgeScreen;
+  const onKey = (e: KeyboardEvent) => {
+    const n = capabilities.length;
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (active + 1) % n;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (active - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      setActive(next);
+      tabs.current[next]?.focus();
+    }
+  };
 
   return (
     <Section tone="ivory" labelledBy="showcase-title">
-      <div className="max-w-3xl">
-        <Eyebrow>The product</Eyebrow>
-        <h2 id="showcase-title" className="text-h2 mt-6 text-navy">From organizational knowledge to measurable capability.</h2>
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <Eyebrow>The product, in practice</Eyebrow>
+          <h2 id="showcase-title" className="text-h2 mt-6 text-navy">See how knowledge becomes capability.</h2>
+        </div>
+        <p className="text-lead max-w-xl text-muted-foreground lg:col-span-5">
+          Explore six actual product views. Each capability is useful on its own and becomes more valuable as part of the connected platform.
+        </p>
       </div>
-      <div className="mt-16 grid gap-12 lg:grid-cols-12">
-        <ol className="lg:col-span-5">
-          {journeys.map((j, i) => (
-            <li
-              key={j.title}
-              ref={(el) => { refs.current[i] = el; }}
-              data-index={i}
-              className="border-t border-navy/15 py-10 lg:flex lg:min-h-[60vh] lg:flex-col lg:justify-center lg:py-0"
-            >
-              <p className="text-label flex gap-3">
-                <span className="text-copper">0{i + 1}</span>
-                <span className="text-muted-foreground">{j.who}</span>
-              </p>
-              <h3 className={cn("text-h3 mt-4 transition-colors duration-500", active === i ? "text-navy" : "text-navy lg:text-navy/35")}>{j.title}</h3>
-              <p className={cn("mt-4 max-w-md leading-relaxed transition-opacity duration-500", active === i ? "text-muted-foreground" : "text-muted-foreground lg:opacity-40")}>{j.body}</p>
-              <div className="mt-8 lg:hidden"><j.Screen /></div>
-            </li>
-          ))}
-        </ol>
-        <div className="hidden lg:col-span-7 lg:block">
-          <div className="sticky top-[calc(50vh-15rem)]">
-            <div key={active} className="animate-in fade-in slide-in-from-bottom-3 duration-700">
-              <ActiveScreen />
-            </div>
-            <div className="mt-6 flex gap-2" aria-hidden>
-              {journeys.map((j, i) => <span key={j.title} className={cn("h-0.5 flex-1 transition-colors", i === active ? "bg-copper" : "bg-navy/15")} />)}
-            </div>
-          </div>
+
+      <div
+        role="tablist"
+        aria-label="Explore product capabilities"
+        onKeyDown={onKey}
+        className="mt-12 grid grid-cols-2 border-l border-t border-navy/15 sm:grid-cols-3 lg:grid-cols-6"
+      >
+        {capabilities.map((c, i) => (
+          <button
+            key={c.id}
+            ref={(el) => { tabs.current[i] = el; }}
+            type="button"
+            role="tab"
+            id={`product-tab-${c.id}`}
+            aria-selected={i === active}
+            aria-controls="product-panel"
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+            className={cn(
+              "min-h-20 border-b border-r border-navy/15 px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary",
+              i === active ? "bg-navy text-navy-foreground" : "bg-transparent text-navy hover:bg-card",
+            )}
+          >
+            <span className={cn("block font-mono text-xs", i === active ? "text-copper-bright" : "text-copper-ink")}>{c.index}</span>
+            <span className="mt-2 block text-sm font-semibold">{c.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div
+        id="product-panel"
+        role="tabpanel"
+        aria-labelledby={`product-tab-${cap.id}`}
+        className="mt-10 grid min-w-0 gap-10 lg:grid-cols-12 lg:gap-12"
+      >
+        <div key={cap.id} className="min-w-0 animate-in fade-in slide-in-from-bottom-2 duration-500 lg:col-span-4">
+          <p className="text-label text-copper-ink">{cap.index} · {cap.name}</p>
+          <h3 className="text-h3 mt-4 text-navy">{cap.headline}</h3>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{cap.does}</p>
+          <dl className="mt-8 border-t border-navy/15">
+            {[
+              ["The problem", cap.problem],
+              ["How it works", cap.how],
+              ["Business value", cap.value],
+            ].map(([term, detail]) => (
+              <div key={term} className="border-b border-navy/15 py-5">
+                <dt className="text-label text-muted-foreground">{term}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-foreground/85">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link to="/platform/$capability" params={{ capability: cap.id }} className="group mt-7 inline-flex items-center gap-3 font-semibold text-primary">
+            Explore {cap.name}
+            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+        <div key={`screen-${cap.id}`} className="order-first min-w-0 animate-in fade-in duration-700 lg:order-none lg:col-span-8 lg:self-start">
+          <ProductVisual capability={cap.id} />
         </div>
       </div>
     </Section>

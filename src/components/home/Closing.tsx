@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CtaLink } from "@/components/site/primitives";
 import { Mark360 } from "@/components/site/Mark360";
+import { company } from "@/content/company";
 
 export function ReadinessTeaser() {
   return (
@@ -34,12 +35,13 @@ export function Closing() {
       </svg>
       <div className="container-site relative">
         <h2 id="close-title" className="text-h1 max-w-4xl">
-          What could your organization achieve if its knowledge <span className="text-copper">worked together?</span>
+          What could your organization achieve if its knowledge <span className="text-copper-bright">worked together?</span>
         </h2>
         <p className="text-lead mt-8 max-w-xl text-navy-foreground/75">Discover how Mantle360 connects institutional knowledge, employee development and organizational performance.</p>
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
           <CtaLink to="/demo">Book a Personalized Demonstration</CtaLink>
           <CtaLink to="/platform" variant="light">Explore the Platform</CtaLink>
+          <a href={`mailto:${company.demoEmail}`} className="inline-flex min-h-12 items-center px-2 font-semibold text-teal-bright underline-offset-4 hover:underline">Discuss Your Organization</a>
         </div>
       </div>
     </section>

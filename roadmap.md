@@ -1,6 +1,11 @@
 # Roadmap
 - [x] Design foundation, homepage, all pages, readiness assessment
 - [x] Demo requests saved to Lovable Cloud
+- [x] Refinement brief: audit homepage on desktop, tablet and mobile
+- [x] Refinement brief: replace illustrative mockups with supplied product screenshots
+- [x] Refinement brief: clarify the six-capability ecosystem and product showcase
+- [x] Refinement brief: strengthen industry positioning and conversion hierarchy
+- [x] Refinement brief: test keyboard navigation, forms and responsive layouts
 - [ ] Email alert to demo@mantle360.com — needs an email sending domain set up
 - [ ] Full QA pass (keyboard audit, sitemap.xml, per-page share images)
-- [ ] Waiting on user: analytics provider, logo, About facts, legal text, real resources (Strapi later), real product screenshots
+- [ ] Waiting on user: analytics provider, logo, About facts, legal text, real resources (Strapi later)

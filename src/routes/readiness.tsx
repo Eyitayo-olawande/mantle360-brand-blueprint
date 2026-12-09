@@ -100,7 +100,7 @@ function ReadinessPage() {
           <div className="mt-14 animate-in fade-in duration-500">
             <div className="grid gap-10 bg-navy p-8 text-navy-foreground md:grid-cols-[auto_minmax(0,1fr)] md:p-12">
               <div>
-                <p className="text-label text-copper">Overall score</p>
+                <p className="text-label text-copper-bright">Overall score</p>
                 <p className="mt-2 font-mono text-7xl">{overall}</p>
               </div>
               <div>

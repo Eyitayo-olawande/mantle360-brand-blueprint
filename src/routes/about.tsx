@@ -28,7 +28,7 @@ const principles = [
 function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Mantle360" title={<>The intelligence behind <span className="text-copper">organizational performance.</span></>} lead="Mantle360 exists because organizations know more than their systems can remember. We build the platform that connects institutional knowledge, people and performance." />
+      <PageHero eyebrow="About Mantle360" title={<>The intelligence behind <span className="text-copper-ink">organizational performance.</span></>} lead="Mantle360 exists because organizations know more than their systems can remember. We build the platform that connects institutional knowledge, people and performance." />
       <Section tone="white">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4"><Eyebrow>Our mission</Eyebrow></div>
@@ -48,7 +48,7 @@ function AboutPage() {
         <ol className="mt-10 grid gap-px bg-navy/15 md:grid-cols-2">
           {principles.map(([t, b], i) => (
             <Reveal as="li" key={t} delay={i * 80} className="bg-mist p-8 md:p-10">
-              <p className="font-mono text-xs text-copper">0{i + 1}</p>
+              <p className="font-mono text-xs text-copper-ink">0{i + 1}</p>
               <p className="text-h3 mt-6 text-navy">{t}</p>
               <p className="mt-3 leading-relaxed text-muted-foreground">{b}</p>
             </Reveal>

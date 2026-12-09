@@ -41,7 +41,7 @@ export function Ecosystem() {
         </h2>
       </div>
 
-      <div className="mt-14 grid items-center gap-10 lg:mt-20 lg:grid-cols-12">
+      <div className="mt-14 grid min-w-0 items-center gap-10 lg:mt-20 lg:grid-cols-12">
         {/* Ring (desktop/tablet) */}
         <div className="relative hidden md:block lg:col-span-6">
           <svg viewBox="0 0 500 500" className="mx-auto w-full max-w-[32rem]" aria-hidden>
@@ -89,8 +89,8 @@ export function Ecosystem() {
           })}
         </div>
 
-        <div className="lg:col-span-6">
-          <div role="tablist" aria-label="Platform capabilities" onKeyDown={onKey} className="-mx-1 flex gap-1 overflow-x-auto pb-2 md:flex-wrap">
+        <div className="min-w-0 lg:col-span-6">
+          <div role="tablist" aria-label="Platform capabilities" onKeyDown={onKey} className="-mx-1 flex max-w-full gap-1 overflow-x-auto pb-2 md:flex-wrap">
             {capabilities.map((c, i) => (
               <button
                 key={c.id}
@@ -106,7 +106,7 @@ export function Ecosystem() {
                   i === active ? "border-copper text-navy-foreground" : "border-transparent text-navy-foreground/55 hover:text-navy-foreground",
                 )}
               >
-                <span className="mr-2 font-mono text-xs text-copper">{c.index}</span>
+                <span className="mr-2 font-mono text-xs text-copper-bright">{c.index}</span>
                 {c.name}
               </button>
             ))}

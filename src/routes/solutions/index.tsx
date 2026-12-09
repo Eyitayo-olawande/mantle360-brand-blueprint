@@ -22,13 +22,13 @@ export const Route = createFileRoute("/solutions/")({
 function SolutionsPage() {
   return (
     <>
-      <PageHero eyebrow="Solutions" title={<>Built for organizations. <span className="text-muted-foreground">Adaptable across industries.</span></>} lead="Every organization depends on knowledge, people and accountability. How that plays out differs by sector. These are the ways Mantle360 applies across industries." />
+      <PageHero eyebrow="Solutions" title={<>Built for organizations. <span className="text-muted-foreground">Adaptable across industries.</span></>} lead="Every organization depends on knowledge, people and accountability. How that plays out differs by sector. Explore potential applications of Mantle360 across six industries." />
       <Section tone="white">
         <ol className="grid gap-px bg-navy/15 md:grid-cols-2">
           {industries.map((ind, i) => (
             <Reveal as="li" key={ind.slug} delay={i * 60} className="bg-card">
               <Link to="/solutions/$industry" params={{ industry: ind.slug }} className="group flex h-full flex-col justify-between gap-10 p-8 transition-colors hover:bg-navy hover:text-navy-foreground md:p-10">
-                <span className="font-mono text-xs text-copper">0{i + 1}</span>
+                <span className="font-mono text-xs text-copper-ink group-hover:text-copper-bright">0{i + 1}</span>
                 <span>
                   <span className="text-h3 block">{ind.name}</span>
                   <span className="mt-3 block opacity-70">{ind.summary}</span>

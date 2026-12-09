@@ -73,7 +73,7 @@ export function SiteHeader() {
               <div id="platform-menu" className="absolute left-1/2 top-full mt-5 w-[min(46rem,90vw)] -translate-x-1/2 border border-border bg-card p-2 shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--navy)_35%,transparent)]">
                 <div className="grid grid-cols-[1fr_1.6fr]">
                   <Link to="/platform" onClick={close} className="flex flex-col justify-between bg-navy p-6 text-navy-foreground">
-                    <span className="text-label text-copper">The platform</span>
+                    <span className="text-label text-copper-bright">The platform</span>
                     <span className="mt-10 text-xl font-semibold leading-tight tracking-tight">One connected platform. Six organizational capabilities.</span>
                     <span className="mt-4 text-sm text-navy-foreground/70">Overview →</span>
                   </Link>
@@ -86,7 +86,7 @@ export function SiteHeader() {
                           onClick={close}
                           className="block p-4 transition-colors hover:bg-mist"
                         >
-                          <span className="text-label text-copper">{c.index}</span>
+                          <span className="text-label text-copper-ink">{c.index}</span>
                           <span className="mt-1 block font-semibold">{c.name}</span>
                           <span className="mt-1 block text-sm leading-snug text-muted-foreground">{c.short}</span>
                         </Link>
@@ -122,13 +122,13 @@ export function SiteHeader() {
       </div>
 
       {menuOpen ? (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-background lg:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-background lg:hidden">
           <nav aria-label="Mobile" className="container-site flex flex-col py-6">
             <p className="text-label text-muted-foreground">Platform</p>
             <Link to="/platform" onClick={close} className="mt-3 border-b border-border py-3 text-2xl font-semibold tracking-tight">Overview</Link>
             {capabilities.map((c) => (
               <Link key={c.id} to="/platform/$capability" params={{ capability: c.id }} onClick={close} className="flex items-baseline gap-4 border-b border-border py-3 text-xl font-semibold tracking-tight">
-                <span className="text-label text-copper">{c.index}</span>
+                <span className="text-label text-copper-ink">{c.index}</span>
                 {c.name}
               </Link>
             ))}

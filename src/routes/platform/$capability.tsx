@@ -3,9 +3,7 @@ import { capabilities, getCapability } from "@/content/capabilities";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaLink, Eyebrow, Reveal, Section } from "@/components/site/primitives";
 import { Closing } from "@/components/home/Closing";
-import { AssessmentScreen, ComplianceScreen, InsightsScreen, KnowledgeScreen, LearningScreen, PeopleScreen } from "@/components/mockups/Screens";
-
-const screens = { knowledge: KnowledgeScreen, learning: LearningScreen, assessment: AssessmentScreen, compliance: ComplianceScreen, people: PeopleScreen, insights: InsightsScreen };
+import { ProductVisual } from "@/components/product/ProductVisual";
 
 export const Route = createFileRoute("/platform/$capability")({
   loader: ({ params }) => {
@@ -34,20 +32,20 @@ export const Route = createFileRoute("/platform/$capability")({
 
 function CapabilityPage() {
   const cap = Route.useLoaderData();
-  const Screen = screens[cap.id];
   const related = capabilities.filter((c) => cap.connects.includes(c.id));
   return (
     <>
-      <PageHero eyebrow={cap.name} index={cap.index} title={cap.headline} lead={cap.does} aside={<div className="lg:pt-10"><Screen /></div>}>
+      <PageHero eyebrow={cap.name} index={cap.index} title={cap.headline} lead={cap.does} aside={<div className="lg:pt-10"><ProductVisual capability={cap.id} eager /></div>}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink to="/demo">Book a Demonstration</CtaLink>
           <CtaLink to="/platform" variant="outline">The whole platform</CtaLink>
         </div>
       </PageHero>
       <Section tone="white">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div><Eyebrow>The problem</Eyebrow><p className="text-h3 mt-5 text-navy">{cap.problem}</p></div>
-          <div className="border-l-2 border-primary pl-8"><Eyebrow>The value</Eyebrow><p className="text-h3 mt-5 text-navy">{cap.value}</p></div>
+        <div className="grid gap-10 lg:grid-cols-3">
+          <div><Eyebrow>The problem</Eyebrow><p className="mt-5 text-xl font-semibold leading-relaxed tracking-tight text-navy">{cap.problem}</p></div>
+          <div><Eyebrow>How it works</Eyebrow><p className="mt-5 text-xl font-semibold leading-relaxed tracking-tight text-navy">{cap.how}</p></div>
+          <div className="border-l-2 border-primary pl-8"><Eyebrow>The value</Eyebrow><p className="mt-5 text-xl font-semibold leading-relaxed tracking-tight text-navy">{cap.value}</p></div>
         </div>
       </Section>
       <Section tone="ivory">
@@ -55,7 +53,7 @@ function CapabilityPage() {
         <div className="mt-10 grid gap-px bg-navy/15 sm:grid-cols-2">
           {cap.features.map((f, i) => (
             <Reveal key={f.title} delay={i * 80} className="bg-background p-8">
-              <p className="font-mono text-xs text-copper">0{i + 1}</p>
+              <p className="font-mono text-xs text-copper-ink">0{i + 1}</p>
               <p className="mt-4 text-xl font-semibold tracking-tight text-navy">{f.title}</p>
               <p className="mt-2 leading-relaxed text-muted-foreground">{f.body}</p>
             </Reveal>
@@ -76,7 +74,7 @@ function CapabilityPage() {
               {related.map((r) => (
                 <li key={r.id}>
                   <Link to="/platform/$capability" params={{ capability: r.id }} className="group flex items-baseline gap-4 bg-card p-5 transition-colors hover:bg-navy hover:text-navy-foreground">
-                    <span className="font-mono text-xs text-copper">{r.index}</span>
+                    <span className="font-mono text-xs text-copper-ink group-hover:text-copper-bright">{r.index}</span>
                     <span><span className="block font-semibold">{r.name}</span><span className="text-sm opacity-70">{r.short}</span></span>
                   </Link>
                 </li>

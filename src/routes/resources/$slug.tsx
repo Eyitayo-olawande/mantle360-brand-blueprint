@@ -34,7 +34,7 @@ function ArticlePage() {
       <article className="bg-background">
         <header className="container-site max-w-4xl pb-12 pt-16 md:pt-24">
           <Link to="/resources" className="text-label text-muted-foreground hover:text-navy">← Resources</Link>
-          <p className="text-label mt-10 text-copper">{r.format} · {r.category}</p>
+          <p className="text-label mt-10 text-copper-ink">{r.format} · {r.category}</p>
           <h1 className="text-h1 mt-5 text-navy">{r.title}</h1>
           <p className="mt-6 text-sm text-muted-foreground">
             {new Date(r.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })} · {r.readingMinutes} min

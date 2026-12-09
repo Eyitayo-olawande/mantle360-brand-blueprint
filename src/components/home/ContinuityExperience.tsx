@@ -138,7 +138,7 @@ export function ContinuityExperience() {
               <ul className="mt-4 grid gap-2 sm:absolute sm:right-6 sm:top-6 sm:mt-0 sm:w-60">
                 {gaps.map((g, i) => (
                   <li key={g} className="flex gap-3 border-l-2 border-copper bg-card/95 px-3 py-2 text-sm animate-in fade-in slide-in-from-right-2" style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}>
-                    <span className="font-mono text-xs text-copper">0{i + 1}</span>
+                    <span className="font-mono text-xs text-copper-ink">0{i + 1}</span>
                     {g}
                   </li>
                 ))}

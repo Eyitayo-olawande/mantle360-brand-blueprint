@@ -34,7 +34,7 @@ export function Section({
 export function Eyebrow({ children, index, className }: { children: ReactNode; index?: string; className?: string }) {
   return (
     <p className={cn("text-label flex items-center gap-3 text-muted-foreground [[data-tone=navy]_&]:text-navy-foreground/70", className)}>
-      {index ? <span className="text-copper">{index}</span> : null}
+      {index ? <span className="text-copper-ink">{index}</span> : null}
       <span aria-hidden className="h-px w-8 bg-current opacity-40" />
       <span>{children}</span>
     </p>

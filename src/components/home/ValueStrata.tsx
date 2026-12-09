@@ -23,7 +23,7 @@ export function ValueStrata() {
                 className="grid grid-cols-[3rem_minmax(0,1fr)] items-baseline gap-4 border-t border-navy/15 py-7 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,18rem)] md:py-9"
                 style={{ paddingLeft: `calc(${i} * clamp(0px, 3vw, 3rem))` }}
               >
-                <span className="font-mono text-sm text-copper">0{i + 1}</span>
+                <span className="font-mono text-sm text-copper-ink">0{i + 1}</span>
                 <p className="text-h2 text-navy">
                   {l.verb} <span className="text-primary">{l.object}</span>
                 </p>

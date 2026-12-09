@@ -57,7 +57,7 @@ export function SiteFooter() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-label text-copper">{title}</p>
+      <p className="text-label text-copper-bright">{title}</p>
       <ul className="mt-5 space-y-2.5 text-sm">{children}</ul>
     </div>
   );
