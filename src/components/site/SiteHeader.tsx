@@ -1,0 +1,155 @@
+import { Link } from "@tanstack/react-router";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { capabilities } from "@/content/capabilities";
+import { cn } from "@/lib/utils";
+import { Wordmark } from "./Mark360";
+
+const navLink = "text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
+
+export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const platformRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!platformOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlatformOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (platformRef.current && !platformRef.current.contains(e.target as Node)) setPlatformOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [platformOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+
+  const close = () => {
+    setMenuOpen(false);
+    setPlatformOpen(false);
+  };
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-colors duration-300",
+        scrolled || menuOpen ? "border-border bg-background/95 backdrop-blur-md" : "border-transparent bg-background",
+      )}
+    >
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+        Skip to content
+      </a>
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
+        <Link to="/" aria-label="Mantle360 home" className="text-navy" onClick={close}>
+          <Wordmark />
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          <div ref={platformRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={platformOpen}
+              aria-controls="platform-menu"
+              onClick={() => setPlatformOpen((o) => !o)}
+              className={cn(navLink, "inline-flex items-center gap-1.5")}
+            >
+              Platform <ChevronDown aria-hidden className={cn("size-3.5 transition-transform", platformOpen && "rotate-180")} />
+            </button>
+            {platformOpen ? (
+              <div id="platform-menu" className="absolute left-1/2 top-full mt-5 w-[min(46rem,90vw)] -translate-x-1/2 border border-border bg-card p-2 shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--navy)_35%,transparent)]">
+                <div className="grid grid-cols-[1fr_1.6fr]">
+                  <Link to="/platform" onClick={close} className="flex flex-col justify-between bg-navy p-6 text-navy-foreground">
+                    <span className="text-label text-copper">The platform</span>
+                    <span className="mt-10 text-xl font-semibold leading-tight tracking-tight">One connected platform. Six organizational capabilities.</span>
+                    <span className="mt-4 text-sm text-navy-foreground/70">Overview →</span>
+                  </Link>
+                  <ul className="grid grid-cols-2">
+                    {capabilities.map((c) => (
+                      <li key={c.id}>
+                        <Link
+                          to="/platform/$capability"
+                          params={{ capability: c.id }}
+                          onClick={close}
+                          className="block p-4 transition-colors hover:bg-mist"
+                        >
+                          <span className="text-label text-copper">{c.index}</span>
+                          <span className="mt-1 block font-semibold">{c.name}</span>
+                          <span className="mt-1 block text-sm leading-snug text-muted-foreground">{c.short}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
+          <Link to="/solutions" className={navLink} activeProps={{ className: "text-foreground" }}>Solutions</Link>
+          <Link to="/resources" className={navLink}>Resources</Link>
+          <Link to="/about" className={navLink}>About</Link>
+        </nav>
+
+        <div className="hidden items-center gap-5 lg:flex">
+          <Link to="/readiness" className={navLink}>Assess readiness</Link>
+          <Link to="/demo" className="inline-flex h-11 items-center bg-primary px-5 text-[0.92rem] font-semibold text-primary-foreground transition-colors hover:bg-navy">
+            Book a Demonstration
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex size-11 items-center justify-center lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
+      </div>
+
+      {menuOpen ? (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-background lg:hidden">
+          <nav aria-label="Mobile" className="container-site flex flex-col py-6">
+            <p className="text-label text-muted-foreground">Platform</p>
+            <Link to="/platform" onClick={close} className="mt-3 border-b border-border py-3 text-2xl font-semibold tracking-tight">Overview</Link>
+            {capabilities.map((c) => (
+              <Link key={c.id} to="/platform/$capability" params={{ capability: c.id }} onClick={close} className="flex items-baseline gap-4 border-b border-border py-3 text-xl font-semibold tracking-tight">
+                <span className="text-label text-copper">{c.index}</span>
+                {c.name}
+              </Link>
+            ))}
+            <div className="mt-8 flex flex-col">
+              {[
+                ["/solutions", "Solutions"],
+                ["/resources", "Resources"],
+                ["/about", "About"],
+                ["/readiness", "Assess readiness"],
+              ].map(([to, label]) => (
+                <Link key={to} to={to as "/solutions"} onClick={close} className="border-b border-border py-3 text-xl font-semibold tracking-tight">
+                  {label}
+                </Link>
+              ))}
+            </div>
+            <Link to="/demo" onClick={close} className="mt-8 inline-flex h-14 items-center justify-center bg-primary font-semibold text-primary-foreground">
+              Book a Demonstration
+            </Link>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}

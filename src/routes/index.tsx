@@ -1,23 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { resourcesQuery } from "@/lib/cms";
+import { Hero } from "@/components/home/Hero";
+import { Challenges } from "@/components/home/Challenges";
+import { Ecosystem } from "@/components/home/Ecosystem";
+import { Showcase } from "@/components/home/Showcase";
+import { ContinuityExperience } from "@/components/home/ContinuityExperience";
+import { ValueStrata } from "@/components/home/ValueStrata";
+import { Industries } from "@/components/home/Industries";
+import { Outcomes } from "@/components/home/Outcomes";
+import { ResourcesPreview } from "@/components/home/ResourcesPreview";
+import { Closing, ReadinessTeaser } from "@/components/home/Closing";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Mantle360 — Organizational Knowledge & Capability Platform" },
+      { name: "description", content: "Preserve institutional knowledge, develop people, strengthen policy accountability and see organizational capability — in one connected platform." },
+      { property: "og:title", content: "Mantle360 — The Intelligence Behind Organizational Performance" },
+      { property: "og:description", content: "Your organization knows more than its systems can remember. Mantle360 connects knowledge, people and performance." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(resourcesQuery),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { data: resources } = useSuspenseQuery(resourcesQuery);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <Challenges />
+      <Ecosystem />
+      <Showcase />
+      <ContinuityExperience />
+      <ValueStrata />
+      <Industries />
+      <Outcomes />
+      <ResourcesPreview items={resources} />
+      <ReadinessTeaser />
+      <Closing />
+    </>
   );
 }

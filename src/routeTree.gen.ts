@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformCapabilityRouteImport } from './routes/platform/$capability'
+import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
+import { Route as SolutionsIndustryRouteImport } from './routes/solutions/$industry'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/platform/',
+  path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformCapabilityRoute = PlatformCapabilityRouteImport.update({
+  id: '/platform/$capability',
+  path: '/platform/$capability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
+  id: '/solutions/',
+  path: '/solutions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIndustryRoute = SolutionsIndustryRouteImport.update({
+  id: '/solutions/$industry',
+  path: '/solutions/$industry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/platform/$capability': typeof PlatformCapabilityRoute
+  '/solutions/$industry': typeof SolutionsIndustryRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/platform/$capability': typeof PlatformCapabilityRoute
+  '/solutions/$industry': typeof SolutionsIndustryRoute
+  '/platform': typeof PlatformIndexRoute
+  '/solutions': typeof SolutionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/platform/$capability': typeof PlatformCapabilityRoute
+  '/solutions/$industry': typeof SolutionsIndustryRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/platform/$capability'
+    | '/solutions/$industry'
+    | '/platform/'
+    | '/solutions/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/platform/$capability'
+    | '/solutions/$industry'
+    | '/platform'
+    | '/solutions'
+  id:
+    | '__root__'
+    | '/'
+    | '/platform/$capability'
+    | '/solutions/$industry'
+    | '/platform/'
+    | '/solutions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlatformCapabilityRoute: typeof PlatformCapabilityRoute
+  SolutionsIndustryRoute: typeof SolutionsIndustryRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
+  SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platform/': {
+      id: '/platform/'
+      path: '/platform'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/$capability': {
+      id: '/platform/$capability'
+      path: '/platform/$capability'
+      fullPath: '/platform/$capability'
+      preLoaderRoute: typeof PlatformCapabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/': {
+      id: '/solutions/'
+      path: '/solutions'
+      fullPath: '/solutions/'
+      preLoaderRoute: typeof SolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/$industry': {
+      id: '/solutions/$industry'
+      path: '/solutions/$industry'
+      fullPath: '/solutions/$industry'
+      preLoaderRoute: typeof SolutionsIndustryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlatformCapabilityRoute: PlatformCapabilityRoute,
+  SolutionsIndustryRoute: SolutionsIndustryRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
+  SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

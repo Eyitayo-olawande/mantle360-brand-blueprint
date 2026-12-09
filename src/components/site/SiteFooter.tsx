@@ -1,0 +1,72 @@
+import { Link } from "@tanstack/react-router";
+import { capabilities } from "@/content/capabilities";
+import { industries } from "@/content/industries";
+import { company } from "@/content/company";
+import { Mark360 } from "./Mark360";
+
+export function SiteFooter() {
+  return (
+    <footer className="relative overflow-hidden bg-navy-deep text-navy-foreground">
+      <div className="container-site pt-20 pb-10">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+          <div>
+            <p className="text-h3 max-w-sm text-navy-foreground">{company.tagline}</p>
+            <p className="mt-4 text-sm text-navy-foreground/60">{company.positioning}</p>
+            <p className="mt-8 text-sm text-navy-foreground/75">
+              Enterprise pricing — <Link to="/demo" className="text-teal-bright underline underline-offset-4">contact us for details</Link>.
+            </p>
+            <a href={`mailto:${company.demoEmail}`} className="mt-2 block text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
+          </div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            <FooterCol title="Platform">
+              <FooterLink to="/platform">Overview</FooterLink>
+              {capabilities.map((c) => (
+                <li key={c.id}><Link to="/platform/$capability" params={{ capability: c.id }} className="text-navy-foreground/70 hover:text-navy-foreground">{c.name}</Link></li>
+              ))}
+            </FooterCol>
+            <FooterCol title="Solutions">
+              <FooterLink to="/solutions">All industries</FooterLink>
+              {industries.map((i) => (
+                <li key={i.slug}><Link to="/solutions/$industry" params={{ industry: i.slug }} className="text-navy-foreground/70 hover:text-navy-foreground">{i.name}</Link></li>
+              ))}
+            </FooterCol>
+            <FooterCol title="Company">
+              <FooterLink to="/about">About</FooterLink>
+              <FooterLink to="/resources">Resources</FooterLink>
+              <FooterLink to="/readiness">Readiness assessment</FooterLink>
+              <FooterLink to="/demo">Request a demonstration</FooterLink>
+            </FooterCol>
+            <FooterCol title="Legal">
+              <FooterLink to="/privacy">Privacy Policy</FooterLink>
+              <FooterLink to="/terms">Terms of Use</FooterLink>
+            </FooterCol>
+          </div>
+        </div>
+        <div aria-hidden className="mt-20 flex items-end gap-4 overflow-hidden text-navy-foreground/[0.07]">
+          <span className="select-none text-[clamp(4rem,17vw,16rem)] font-bold leading-[0.8] tracking-[-0.06em]">MANTLE360</span>
+        </div>
+        <div className="mt-8 flex flex-col gap-3 border-t border-navy-foreground/10 pt-6 text-xs text-navy-foreground/55 sm:flex-row sm:items-center sm:justify-between">
+          <span className="flex items-center gap-2"><Mark360 className="size-5" /> © {new Date().getFullYear()} {company.legalName ?? company.name}. All rights reserved.</span>
+          <span>{company.category}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-label text-copper">{title}</p>
+      <ul className="mt-5 space-y-2.5 text-sm">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({ to, children }: { to: "/platform" | "/solutions" | "/about" | "/resources" | "/readiness" | "/demo" | "/privacy" | "/terms"; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link to={to} className="text-navy-foreground/70 hover:text-navy-foreground">{children}</Link>
+    </li>
+  );
+}
