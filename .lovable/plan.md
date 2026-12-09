@@ -72,7 +72,7 @@ Layout: `SiteHeader` (with mega menu and mobile sheet), `SiteFooter`, `Section` 
 Visual: `LatticeField` (configurable SVG network), `Mark360`, `UIFrame` (browser/app chrome with a "Representative interface" label), mockup screens per journey.
 Interactive: `EditorialIndex` (challenge list), `EcosystemRing`, `JourneyShowcase`, `ContinuityExperience`, `ValueStrata`, `IndustryList`, `OutcomeStatements`, `ResourceGrid`, `ReadinessQuiz`.
 Page templates: `CapabilityPageTemplate`, `IndustryPageTemplate`, `ArticleTemplate`, `LegalTemplate`.
-Content data: `capabilities.ts`, `industries.ts`, `resources` (database-backed), `readiness-model.ts`.
+Content data: `capabilities.ts`, `industries.ts`, `resources` (CMS adapter, Strapi-ready), `readiness-model.ts`.
 
 ## 7. Key flows
 
@@ -86,14 +86,14 @@ Content data: `capabilities.ts`, `industries.ts`, `resources` (database-backed),
 2. **Homepage:** all 11 sections, Continuity Experience and mockups. Review checkpoint.
 3. **Responsive refinement:** 375 / 768 / 1280 / 1440 passes, touch interactions, reduced motion.
 4. **Backend and conversion:** enable Lovable Cloud, demo request storage, owner notification email, `/demo` page, analytics event hooks.
-5. **Remaining pages:** platform overview plus 6 capability pages, solutions plus 6 industries, about, resources hub plus article template (database-backed, seeded with clearly drafted sample articles), readiness assessment, privacy/terms.
+5. **Remaining pages:** platform overview plus 6 capability pages, solutions plus 6 industries, about, resources hub plus article template (CMS adapter with placeholder content), readiness assessment, privacy/terms.
 6. **QA:** links, keyboard/a11y audit, metadata and OG per route, sitemap.xml/robots, performance, form error states, scoring tests.
 
 ## Technical details
 
 - Stack: the existing TanStack Start + Tailwind v4 template. One route file per page with its own `head()` (title, description, og:*). Industry and article pages use `$param` routes fed by data/loaders.
 - Fonts are loaded with `<link>` in the root head. Tokens live in `src/styles.css`.
-- Lovable Cloud: tables `demo_requests` and `resources` (with category, format, slug, body, published flag), with row-level security: the public can insert demo requests only, and can read only published resources. Server-side validation with zod.
+- Lovable Cloud: table `demo_requests` (public can insert only, enforced by row-level security) and owner notification to demo@mantle360.com. Server-side validation with zod. Resources do not use the database; they go through the CMS adapter for future Strapi.
 - No new heavy dependencies: SVG plus CSS/Web Animations; IntersectionObserver for reveals; framer-motion only if a specific interaction needs it.
 - Analytics: a small `track(event, props)` wrapper, ready for GA/Plausible once one is chosen.
 - Tests: readiness scoring and maturity thresholds; demo form validation rules.
@@ -102,15 +102,15 @@ Content data: `capabilities.ts`, `industries.ts`, `resources` (database-backed),
 
 - **Logo:** none was provided. Assumed: a typographic wordmark "MANTLE360" with the 360 arc mark created for now.
 - **Product screenshots:** none were provided. Assumed: representative mockups that are clearly labelled.
-- **Demo notification:** which email address should receive demo requests? Is a CRM (HubSpot, Salesforce, Zoho) planned?
+- **Demo notification:** demo requests are emailed to demo@mantle360.com. No CRM for now; the submission handler is kept integration-ready so one can be added later.
 - **Analytics provider:** GA4, Plausible or none for now?
 - **Font:** Manrope (assumed) or Inter.
-- **Company facts for About:** founding story, leadership, headquarters, contact details and legal entity name are needed. Without them, About will cover only mission and approach.
-- **Legal pages:** Privacy and Terms need lawyer-approved text (NDPR/NDPA and GDPR). Assumed: structured drafts marked as drafts for review.
-- **Capability status:** which features exist today versus on the roadmap? Assumed: all six as described, with nothing extra.
-- **Resources:** is there real content to launch with? Assumed: 3–4 drafted sample articles, flagged for replacement.
-- **Language/region:** English (UK spelling) only. Currency and pricing are not shown.
-- **Pricing page:** not in the brief, so not planned.
+- **Company facts for About:** to be provided later. About is built with mission and approach now, plus ready-made but hidden slots (founding story, leadership, headquarters, contact details, legal entity name) fed from a single company-info data file, so the content can be dropped in without layout changes.
+- **Legal pages:** Privacy and Terms ship with clearly marked placeholder text in the final section structure (NDPR/NDPA and GDPR headings). The final legal text will be added later.
+- **Capability status:** all six capabilities are developed and can be presented as available today. No features beyond the brief are described.
+- **Resources:** real content will be added later, and Strapi is planned as the CMS. Resources sit behind a content-source adapter (`getResources`, `getResource(slug)`) backed by local placeholder data for now, with fields modelled on a Strapi collection type (title, slug, format, category, excerpt, body, cover, publishedAt), so switching to Strapi later only means swapping the adapter.
+- **Language/region:** English (US spelling) throughout, including brief copy (e.g. "organization", "personalized"). Currency is not shown.
+- **Pricing:** enterprise pricing, with no public price list. A short "Enterprise pricing — contact us for details" note appears on Platform and in the footer, linking to /demo.
 
 ## Optional ideas
 
