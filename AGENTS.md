@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy uses US English spelling. Why: owner's choice.
+- Brand colors are tokens in src/styles.css (navy, teal, copper, ivory, mist, slate); teal is the only action color, copper is accent only. Why: brand system.
+- Page content lives in src/content/*.ts; company facts left null in src/content/company.ts hide their sections. Why: facts arrive later.
+- Resources are read only through src/lib/cms (getResources/getResource), shaped like a Strapi collection. Why: Strapi will replace the local adapter.
+- Demo requests go through the submitDemoRequest server function (service role insert); the demo_requests table has no public policies. Why: server-side validation and spam checks.
+- Product visuals are SVG/HTML mockups wrapped in UIFrame, always labelled "Representative interface". Why: no real screenshots yet; never imply real data.
+- Analytics events go through track() in src/lib/analytics.ts. Why: provider not chosen yet.

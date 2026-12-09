@@ -25,7 +25,7 @@ export const Route = createFileRoute("/solutions/$industry")({
   }),
   component: IndustryPage,
   notFoundComponent: () => <Section><h1 className="text-h2 text-navy">Industry not found.</h1><Link to="/solutions" className="mt-6 inline-block font-semibold text-primary">All industries →</Link></Section>,
-  errorComponent: ({ error }: ErrorComponentProps) => <Section><p>{error.message}</p></Section>,
+  errorComponent: ({ error }: ErrorComponentProps) => <Section><p>{error instanceof Error ? error.message : "Something went wrong."}</p></Section>,
 });
 
 function IndustryPage() {

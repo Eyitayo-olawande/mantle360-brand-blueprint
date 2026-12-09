@@ -29,7 +29,7 @@ export const Route = createFileRoute("/platform/$capability")({
   notFoundComponent: () => (
     <Section><h1 className="text-h2 text-navy">That capability doesn't exist.</h1><Link to="/platform" className="mt-6 inline-block font-semibold text-primary">View the platform →</Link></Section>
   ),
-  errorComponent: ({ error }: ErrorComponentProps) => <Section><p>{error.message}</p></Section>,
+  errorComponent: ({ error }: ErrorComponentProps) => <Section><p>{error instanceof Error ? error.message : "Something went wrong."}</p></Section>,
 });
 
 function CapabilityPage() {
