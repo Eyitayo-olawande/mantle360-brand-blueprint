@@ -67,7 +67,7 @@ function ReadinessPage() {
                         const checked = answers[area.id]?.[qi] === v;
                         return (
                           <label key={label} className={cn("cursor-pointer border px-2 py-3 text-center text-xs font-medium transition-colors sm:text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary", checked ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-navy")}>
-                            <input type="radio" className="sr-only" name={`${area.id}-${qi}`} checked={checked} onChange={() => setAnswer(area.id, qi, v)} />
+                            <input type="radio" aria-label={`${v} — ${label}`} className="sr-only" name={`${area.id}-${qi}`} checked={checked} onChange={() => setAnswer(area.id, qi, v)} />
                             <span className="block font-mono text-[10px] opacity-60">{v}</span>
                             {label}
                           </label>
@@ -79,7 +79,7 @@ function ReadinessPage() {
               ))}
             </ol>
             <div className="mt-12 flex items-center justify-between border-t border-border pt-6">
-              <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="font-semibold text-muted-foreground disabled:opacity-30">← Back</button>
+              <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="min-h-12 px-2 font-semibold text-muted-foreground disabled:opacity-30">← Back</button>
               <button
                 type="button"
                 disabled={!areaComplete}

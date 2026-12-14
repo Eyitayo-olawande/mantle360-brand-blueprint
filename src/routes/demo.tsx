@@ -85,7 +85,7 @@ function DemoPage() {
           <h1 className="text-h1 mt-7 text-navy">See Mantle360 with your organization in mind.</h1>
           <p className="text-lead mt-7 text-muted-foreground">Tell us about your organization and what you want to improve. We'll tailor a demonstration to your priorities.</p>
           <ul className="mt-12 space-y-5 border-t border-navy/15 pt-8">
-            {["A walkthrough focused on your priorities", "How the six capabilities connect in practice", "Enterprise pricing and implementation, discussed openly"].map((t) => (
+            {["A connected product walkthrough focused on your priorities", "Your departments, roles, learning and policy requirements", "Security documentation, integrations and deployment considerations", "Enterprise pricing and implementation options"].map((t) => (
               <li key={t} className="flex gap-4"><Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" /><span className="text-navy">{t}</span></li>
             ))}
           </ul>
@@ -97,12 +97,13 @@ function DemoPage() {
             <div role="status" className="border border-primary/30 bg-card p-10 md:p-14">
               <span className="flex size-12 items-center justify-center bg-primary text-primary-foreground"><Check aria-hidden /></span>
               <h2 className="text-h2 mt-8 text-navy">Thank you. Your request has been received.</h2>
-              <p className="mt-4 max-w-md text-muted-foreground">A member of the Mantle360 team will contact you at your work email to arrange your demonstration.</p>
+              <p className="mt-4 max-w-md text-muted-foreground">Your details have been saved for the Mantle360 team to review. For direct contact, email <a href={`mailto:${company.demoEmail}`} className="font-semibold text-primary">{company.demoEmail}</a>.</p>
               <Link to="/platform" className="mt-8 inline-block font-semibold text-primary">Explore the platform meanwhile →</Link>
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit} className="border border-border bg-card p-6 md:p-10" aria-describedby="form-note">
               <p id="form-note" className="text-sm text-muted-foreground">All fields are required unless marked optional.</p>
+              {Object.keys(errors).length > 0 ? <p role="alert" className="mt-4 text-sm text-destructive">Please check the highlighted fields. Each message explains what is needed.</p> : null}
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <Field id="fullName" label="Full name" error={errors["fullName"]}><input id="f-fullName" name="fullName" autoComplete="name" className={field} aria-invalid={!!errors["fullName"]} aria-describedby="e-fullName" /></Field>
                 <Field id="workEmail" label="Work email" error={errors["workEmail"]} hint={isPersonalEmail(email) ? "This looks like a personal address. A work email helps us prepare." : undefined}>
@@ -146,7 +147,7 @@ function DemoPage() {
               </div>
 
               {/* Honeypot: hidden from people, tempting to bots */}
-              <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
+              <div hidden>
                 <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
 
@@ -174,7 +175,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: string
     <div>
       <label htmlFor={`f-${id}`} className="text-sm font-semibold text-navy">{label}</label>
       {children}
-      {error ? <p id={`e-${id}`} className="mt-2 text-sm text-destructive">{error}</p> : hint ? <p className="mt-2 text-sm text-copper-ink">{hint}</p> : null}
+      <p id={`e-${id}`} className={cn(error || hint ? "mt-2 text-sm" : "sr-only", error ? "text-destructive" : "text-copper-ink")}>{error ?? hint ?? ""}</p>
     </div>
   );
 }

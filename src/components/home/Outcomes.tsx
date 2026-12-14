@@ -1,11 +1,12 @@
 import { Eyebrow, Reveal, Section } from "@/components/site/primitives";
 
 const outcomes = [
-  ["Preserve critical institutional knowledge", "What the organization learns stays with the organization."],
-  ["Improve employee readiness", "People are prepared for their roles sooner and more consistently."],
-  ["Strengthen policy accountability", "A clear record of who acknowledged what, and when."],
-  ["Make learning progress measurable", "Development moves from assumption to evidence."],
-  ["Improve management visibility into capability gaps", "Leaders see where to act before gaps affect performance."],
+  ["Preserve critical institutional knowledge", "A structured library keeps documented guidance accessible beyond an individual tenure."],
+  ["Develop people deliberately", "Learning paths and training nominations give development a clear structure."],
+  ["Strengthen policy accountability", "Acknowledgement records show who accepted a policy, while assessments check understanding."],
+  ["Make learning progress measurable", "Completion and departmental reporting make development activity visible."],
+  ["Improve organizational readiness", "Assessment results help identify where people need further preparation."],
+  ["Understand performance", "Connected learning, assessment and policy measures inform management follow-up—not a guarantee of business results."],
 ];
 
 function Glyph({ i }: { i: number }) {
@@ -26,7 +27,7 @@ export function Outcomes() {
     <Section tone="navy" labelledBy="out-title">
       <div className="max-w-3xl">
         <Eyebrow>Business outcomes</Eyebrow>
-        <h2 id="out-title" className="text-h2 mt-6">Better-connected organizations are better equipped to perform.</h2>
+        <h2 id="out-title" className="text-h2 mt-6">Connected capabilities. Clearer decisions.</h2>
       </div>
       <ol className="mt-16">
         {outcomes.map(([t, b], i) => (

@@ -192,8 +192,16 @@
   text-transform: uppercase;
 }
 @utility section-y {
-  padding-block: clamp(4.5rem, 11vw, 11rem);
+  padding-block: clamp(4.5rem, 8vw, 8rem);
 }
+
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+[data-tone="navy"] :where(a, button, [tabindex="0"]):focus-visible,
+footer :where(a, button):focus-visible { outline-color: var(--teal-bright); }
+#main { scroll-margin-top: 4.5rem; }
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); }
 .reveal.is-visible { opacity: 1; transform: none; }

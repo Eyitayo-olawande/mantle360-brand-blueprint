@@ -6,23 +6,23 @@ import { cn } from "@/lib/utils";
 const challenges = [
   {
     title: "Knowledge disappears when experienced employees leave.",
-    explanation: "Years of experience — how things really work, why decisions were made, who to call — often live only with the people who hold them. When they resign, retire or move roles, that understanding leaves too.",
-    response: "Mantle360 gives organizations a structured place to capture procedures, guidance and lessons learned, so knowledge stays with the organization.",
+    explanation: "Processes, exceptions and decision context can depend on a few experienced people. A resignation or retirement exposes what was never documented.",
+    response: "Keep documented procedures, guidance and lessons in a structured knowledge environment that successors can access and learn from.",
   },
   {
-    title: "Employees struggle to find the knowledge they need to perform.",
-    explanation: "Guidance is scattered across drives, inboxes and messaging groups. People waste time searching, ask colleagues, or act on outdated versions.",
-    response: "A central knowledge environment with structured organization and search puts current, authoritative guidance within reach.",
+    title: "Scattered knowledge makes learning and development inconsistent.",
+    explanation: "Guidance lives across drives, inboxes and disconnected systems. Onboarding and development become ad hoc, with no clear path or shared view of progress.",
+    response: "Connect a searchable knowledge library to structured learning paths, departmental development and progress tracking.",
   },
   {
     title: "Policy distribution does not establish acknowledgement or understanding.",
     explanation: "Sending a policy by email tells you it was sent. It doesn't tell you it was read, acknowledged or understood.",
-    response: "Policy acknowledgement, document attestation and knowledge checks create a record of accountability — and evidence of understanding.",
+    response: "Record acknowledgement and attestation, then use knowledge checks to assess understanding. These are distinct forms of evidence.",
   },
   {
     title: "Organizational capability gaps remain difficult to identify.",
-    explanation: "Without connected data on learning, assessment and acknowledgement, leaders can't see where capability is strong and where it's thin.",
-    response: "Insights brings learning, assessment and compliance data together, so management can see gaps and act on them.",
+    explanation: "Completion alone does not show readiness. Disconnected learning, assessment and policy records make workforce capability difficult to evaluate.",
+    response: "Review learning progress, assessment results and acknowledgement status together to identify development and follow-up needs.",
   },
 ];
 
@@ -48,6 +48,7 @@ export function Challenges() {
                 <h3>
                   <button
                     type="button"
+                    id={`challenge-button-${i}`}
                     aria-expanded={isOpen}
                     aria-controls={id}
                     onClick={() => setOpen(isOpen ? -1 : i)}
@@ -63,6 +64,8 @@ export function Challenges() {
                 <div
                   id={id}
                   role="region"
+                  aria-labelledby={`challenge-button-${i}`}
+                  aria-hidden={!isOpen}
                   className={cn("grid transition-[grid-template-rows] duration-700 ease-[var(--ease-out-expo)]", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
                 >
                   <div className="overflow-hidden">

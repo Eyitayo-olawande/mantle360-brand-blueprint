@@ -16,12 +16,12 @@ const steps = [
   {
     label: "The gaps",
     title: "Her successor inherits the role, not the knowledge.",
-    body: "The four gaps on the right are common to almost every transition. None of them is solved by a single meeting.",
+    body: "Undocumented processes, incomplete handovers and hard-to-find guidance leave the successor dependent on guesswork. A single meeting cannot recreate years of context.",
   },
   {
     label: "Connected",
-    title: "With a connected knowledge environment, knowledge stays.",
-    body: "Procedures captured during her tenure, learning paths for her role and acknowledged policies give her successor a foundation to build on from day one.",
+    title: "Structured knowledge gives her successor a foundation.",
+    body: "Procedures documented during her tenure, role-specific learning and accessible policies help the successor find guidance and build understanding. The organization still needs conversations, mentoring and a deliberate handover.",
   },
 ];
 
@@ -52,7 +52,7 @@ export function ContinuityExperience() {
         <div className="lg:col-span-5">
           <Eyebrow>The Knowledge Continuity Experience</Eyebrow>
           <h2 id="continuity-title" className="text-h2 mt-6 text-navy">What leaves when someone leaves?</h2>
-          <p className="text-lead mt-6 max-w-md text-muted-foreground">Step through a scenario that plays out in organizations every week.</p>
+          <p className="text-lead mt-6 max-w-md text-muted-foreground">Institutional memory needs more than a last-minute handover. Explore an illustrative transition—and what structured knowledge capture can preserve.</p>
 
           <div role="group" aria-label="Scenario steps" className="mt-10 grid grid-cols-4 border border-navy/20">
             {steps.map((st, i) => (
@@ -76,7 +76,7 @@ export function ContinuityExperience() {
             <h3 className="text-h3 text-navy">{s.title}</h3>
             <p className="mt-4 leading-relaxed text-foreground/80">{s.body}</p>
             {step < 3 ? (
-              <button type="button" onClick={() => setStep(step + 1)} className="mt-8 inline-flex h-12 items-center bg-navy px-6 font-semibold text-navy-foreground transition-colors hover:bg-primary">
+              <button type="button" onClick={() => setStep(step + 1)} className="mt-8 inline-flex h-12 items-center bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-navy">
                 {step === 2 ? "Connect the knowledge" : "Continue"} →
               </button>
             ) : (
@@ -146,7 +146,7 @@ export function ContinuityExperience() {
             ) : null}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Illustrative scenario. Software supports knowledge continuity; it works best alongside good handover practice, documentation habits and leadership commitment.
+            Illustrative scenario. Software does not capture every form of tacit knowledge or replace good handover practice, documentation habits and leadership commitment.
           </p>
         </div>
       </div>

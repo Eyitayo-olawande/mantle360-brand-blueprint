@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReadinessRouteImport } from './routes/readiness'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformCapabilityRouteImport } from './routes/platform/$capability'
@@ -45,6 +46,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ReadinessRoute = ReadinessRouteImport.update({
   id: '/readiness',
   path: '/readiness',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/privacy': typeof PrivacyRoute
   '/readiness': typeof ReadinessRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/privacy'
     | '/readiness'
+    | '/sitemap.xml'
     | '/terms'
     | '/platform/$capability'
     | '/resources/$slug'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/privacy'
     | '/readiness'
+    | '/sitemap.xml'
     | '/terms'
     | '/platform/$capability'
     | '/resources/$slug'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/privacy'
     | '/readiness'
+    | '/sitemap.xml'
     | '/terms'
     | '/platform/$capability'
     | '/resources/$slug'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   PrivacyRoute: typeof PrivacyRoute
   ReadinessRoute: typeof ReadinessRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   PlatformCapabilityRoute: typeof PlatformCapabilityRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/readiness'
       fullPath: '/readiness'
       preLoaderRoute: typeof ReadinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   PrivacyRoute: PrivacyRoute,
   ReadinessRoute: ReadinessRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   PlatformCapabilityRoute: PlatformCapabilityRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,

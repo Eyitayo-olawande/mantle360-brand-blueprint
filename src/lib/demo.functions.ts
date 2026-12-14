@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
-import { demoRequestSchema } from "./demo-schema";
+import { demoRequestSchema, rejectedDemoSubmission } from "./demo-schema";
 
 export const submitDemoRequest = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => demoRequestSchema.parse(d))
   .handler(async ({ data }): Promise<{ ok: true } | { ok: false; error: string }> => {
-    // Bots: filled honeypot or submitted faster than a person could. Drop silently.
-    if (data.website || data.elapsedMs < 3000) return { ok: true };
+    const rejected = rejectedDemoSubmission(data);
+    if (rejected) return rejected;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("demo_requests").insert({

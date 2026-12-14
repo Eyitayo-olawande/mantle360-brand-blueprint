@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaLink, Eyebrow, Reveal, Section } from "@/components/site/primitives";
 import { Ecosystem } from "@/components/home/Ecosystem";
 import { Closing } from "@/components/home/Closing";
+import { EnterpriseFoundation } from "@/components/product/EnterpriseFoundation";
 
 export const Route = createFileRoute("/platform/")({
   head: () => ({
@@ -25,8 +26,8 @@ function PlatformPage() {
     <>
       <PageHero
         eyebrow="The platform"
-        title={<>Not an LMS. Not an HRIS. <span className="text-muted-foreground">A connected organizational platform.</span></>}
-        lead="Mantle360 connects organizational knowledge, employee development, accountability and performance. Each capability is useful on its own; together they show how knowledge becomes capability."
+        title={<>Beyond an LMS or document library. <span className="text-muted-foreground">One connected organizational platform.</span></>}
+        lead="An LMS organizes courses. A document library stores information. Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights—so leaders can see development and readiness together."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink to="/demo">Book a Demonstration</CtaLink>
@@ -50,6 +51,7 @@ function PlatformPage() {
         <p className="mt-10 text-sm text-muted-foreground">Enterprise pricing — <Link to="/demo" className="font-semibold text-primary underline underline-offset-4">contact us for details</Link>.</p>
       </Section>
       <Ecosystem />
+      <EnterpriseFoundation />
       <Closing />
     </>
   );

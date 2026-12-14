@@ -23,13 +23,11 @@ export function Industries() {
                 type="button"
                 aria-expanded={active === idx}
                 aria-controls="industry-panel"
-                onMouseEnter={() => setActive(idx)}
-                onFocus={() => setActive(idx)}
                 onClick={() => setActive(idx)}
                 className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 py-5 text-left"
               >
                 <span className="font-mono text-xs text-copper-ink">0{idx + 1}</span>
-                <span className={cn("text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-tight transition-all duration-300", active === idx ? "translate-x-2 text-navy" : "text-navy/45")}>{i.name}</span>
+                <span className={cn("text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-tight transition-all duration-300", active === idx ? "translate-x-2 text-navy" : "text-muted-foreground")}>{i.name}</span>
                 <ArrowRight aria-hidden className={cn("size-5 transition-all", active === idx ? "text-primary opacity-100" : "opacity-0")} />
               </button>
             </li>

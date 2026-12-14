@@ -8,6 +8,7 @@ export interface Capability {
   headline: string;
   does: string;
   how: string;
+  journey: string;
   problem: string;
   value: string;
   features: { title: string; body: string }[];
@@ -20,6 +21,7 @@ export interface Capability {
 export const capabilities: Capability[] = [
   {
     id: "knowledge",
+    journey: "Document the guidance people need. The library gives learning and policy requirements a common home.",
     index: "01",
     name: "Knowledge",
     short: "One trusted home for what your organization knows.",
@@ -41,6 +43,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "learning",
+    journey: "Turn guidance into a structured path. Track employee progress through organizational and departmental learning.",
     index: "02",
     name: "Learning",
     short: "Structured development, from first day to full capability.",
@@ -48,7 +51,7 @@ export const capabilities: Capability[] = [
     does: "Delivers employee onboarding, structured learning paths and departmental development, with progress tracking for every learner.",
     how: "Administrators create department-specific learning paths, nominate employees and follow progress through a common learning journey.",
     problem: "Onboarding is inconsistent, development is ad hoc and nobody can see who has learned what.",
-    value: "New employees become productive sooner and development becomes consistent and measurable.",
+    value: "Give new employees a consistent learning path and make development progress visible.",
     features: [
       { title: "Onboarding journeys", body: "Give every new employee a consistent, structured introduction to the organization and their role." },
       { title: "Learning paths", body: "Sequence content into paths for roles, departments and development goals." },
@@ -62,6 +65,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "assessment",
+    journey: "Check understanding after learning. Results help identify where further development is needed.",
     index: "03",
     name: "Assessment",
     short: "Know what people understand, not just what they've read.",
@@ -73,7 +77,7 @@ export const capabilities: Capability[] = [
     features: [
       { title: "Aptitude assessment", body: "Evaluate general aptitude for recruitment, placement and development decisions." },
       { title: "Knowledge checks", body: "Test understanding of organizational policies, procedures and guidance." },
-      { title: "Readiness evaluation", body: "Confirm employees are prepared for new roles, responsibilities or changes." },
+      { title: "Readiness evaluation", body: "Assess understanding to inform preparation for new roles, responsibilities or changes." },
       { title: "Results and gaps", body: "Surface where understanding is strong and where it needs support." },
     ],
     useCases: ["Post-onboarding knowledge checks", "Readiness before promotion or role change", "Verifying understanding of a new policy"],
@@ -83,6 +87,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "compliance",
+    journey: "Record policy acknowledgement separately from assessment results, keeping accountability distinct from understanding.",
     index: "04",
     name: "Compliance",
     short: "From distributing policies to evidencing accountability.",
@@ -95,7 +100,7 @@ export const capabilities: Capability[] = [
       { title: "Policy acknowledgement", body: "Distribute policies and capture each employee's acknowledgement." },
       { title: "Document attestation", body: "Ask employees to attest to key documents and keep the record." },
       { title: "Mandatory learning", body: "Assign required learning and follow it through to completion." },
-      { title: "Accountability evidence", body: "Keep an auditable trail of acknowledgements, attestations and completions." },
+      { title: "Accountability evidence", body: "Keep a record of acknowledgements, attestations and completions." },
     ],
     useCases: ["Rolling out an updated code of conduct", "Annual policy attestation", "Tracking mandatory training completion"],
     connects: ["knowledge", "learning", "insights"],
@@ -104,6 +109,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "people",
+    journey: "Connect roles, employee records and reviewed training nominations to individual development activity.",
     index: "05",
     name: "People",
     short: "The people behind your organization's capability.",
@@ -125,6 +131,7 @@ export const capabilities: Capability[] = [
   },
   {
     id: "insights",
+    journey: "Review learning, assessment and acknowledgement measures together to decide where to follow up.",
     index: "06",
     name: "Insights",
     short: "Visibility into how your organization is really doing.",
@@ -137,7 +144,7 @@ export const capabilities: Capability[] = [
       { title: "Learning visibility", body: "Track learning progress by person, team and department." },
       { title: "Assessment results", body: "Understand assessment outcomes across the organization." },
       { title: "Acknowledgement status", body: "See which policies have been acknowledged and where follow-up is needed." },
-      { title: "Capability gaps", body: "Identify knowledge and capability gaps before they affect performance." },
+      { title: "Capability gaps", body: "Use learning and assessment evidence to identify areas that need development or follow-up." },
     ],
     useCases: ["Board and executive reporting on learning", "Monitoring policy acknowledgement", "Identifying departmental capability gaps"],
     connects: ["assessment", "compliance", "people"],

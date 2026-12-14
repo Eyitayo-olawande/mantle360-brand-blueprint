@@ -6,14 +6,14 @@ import { PageHero } from "@/components/site/PageHero";
 import { Section } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
-const formats = ["All", "Article", "Guide", "Insight", "Video", "Product update"];
+const formats = ["All", "Article", "Guide", "Insight"];
 
 export const Route = createFileRoute("/resources/")({
   validateSearch: z.object({ format: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Resources — Insights on Knowledge, Learning & Performance | Mantle360" },
-      { name: "description", content: "Articles, guides, insights and videos on institutional knowledge management, employee onboarding, policy acknowledgement and capability development." },
+      { name: "description", content: "Articles, guides and insights on institutional knowledge management, employee onboarding, policy acknowledgement and capability development." },
       { property: "og:title", content: "Mantle360 Resources" },
       { property: "og:description", content: "Thinking on knowledge, people and performance." },
       { property: "og:type", content: "website" },
@@ -35,7 +35,7 @@ function ResourcesPage() {
       <Section tone="white">
         <nav aria-label="Filter by format" className="flex flex-wrap gap-2">
           {formats.map((f) => (
-            <Link key={f} to="/resources" search={f === "All" ? {} : { format: f }} className={cn("border px-4 py-2 text-sm font-medium transition-colors", active === f ? "border-navy bg-navy text-navy-foreground" : "border-border hover:border-navy")}>
+            <Link key={f} to="/resources" search={f === "All" ? {} : { format: f }} className={cn("inline-flex min-h-11 items-center border px-4 py-2 text-sm font-medium transition-colors", active === f ? "border-navy bg-navy text-navy-foreground" : "border-border hover:border-navy")}>
               {f}
             </Link>
           ))}

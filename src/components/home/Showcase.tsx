@@ -33,10 +33,15 @@ export function Showcase() {
           <h2 id="showcase-title" className="text-h2 mt-6 text-navy">See how knowledge becomes capability.</h2>
         </div>
         <p className="text-lead max-w-xl text-muted-foreground lg:col-span-5">
-          Explore six actual product views. Each capability is useful on its own and becomes more valuable as part of the connected platform.
+          Start with documented guidance. Connect it to learning, assess understanding, record accountability and review progress. Explore the actual product views behind that journey.
         </p>
       </div>
 
+      <ol aria-label="Knowledge-to-capability journey" className="mt-10 grid gap-4 border-y border-navy/15 py-6 sm:grid-cols-5">
+        {["Document knowledge", "Structure learning", "Assess understanding", "Record accountability", "Review progress"].map((stage, i) => (
+          <li key={stage} className="flex gap-3 text-sm font-semibold text-navy"><span className="font-mono text-xs text-copper-ink">0{i + 1}</span>{stage}</li>
+        ))}
+      </ol>
       <div
         role="tablist"
         aria-label="Explore product capabilities"
@@ -68,6 +73,7 @@ export function Showcase() {
       <div
         id="product-panel"
         role="tabpanel"
+        tabIndex={0}
         aria-labelledby={`product-tab-${cap.id}`}
         className="mt-10 grid min-w-0 gap-10 lg:grid-cols-12 lg:gap-12"
       >
@@ -77,8 +83,8 @@ export function Showcase() {
           <p className="mt-5 leading-relaxed text-muted-foreground">{cap.does}</p>
           <dl className="mt-8 border-t border-navy/15">
             {[
-              ["The problem", cap.problem],
               ["How it works", cap.how],
+              ["In the connected journey", cap.journey],
               ["Business value", cap.value],
             ].map(([term, detail]) => (
               <div key={term} className="border-b border-navy/15 py-5">

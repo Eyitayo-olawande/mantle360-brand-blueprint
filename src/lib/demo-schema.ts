@@ -47,3 +47,10 @@ export const demoRequestSchema = z.object({
 });
 
 export type DemoRequestInput = z.infer<typeof demoRequestSchema>;
+
+/** Spam checks must never report an unsaved request as received. */
+export function rejectedDemoSubmission(data: Pick<DemoRequestInput, "website" | "elapsedMs">): { ok: false; error: string } | null {
+  return data.website || data.elapsedMs < 3000
+    ? { ok: false, error: "Your request wasn't sent. Please review your details and try again." }
+    : null;
+}

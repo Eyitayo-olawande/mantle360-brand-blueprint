@@ -40,6 +40,7 @@ export function Ecosystem() {
           One connected platform. <span className="text-navy-foreground/55">Six organizational capabilities.</span>
         </h2>
       </div>
+      <p className="mt-6 max-w-2xl leading-relaxed text-navy-foreground/75">A shared organizational foundation connects the library, development activity and accountability records. Select a capability to see its role in the whole.</p>
 
       <div className="mt-14 grid min-w-0 items-center gap-10 lg:mt-20 lg:grid-cols-12">
         {/* Ring (desktop/tablet) */}
@@ -75,7 +76,6 @@ export function Ecosystem() {
                 type="button"
                 tabIndex={-1}
                 aria-hidden
-                onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
                 style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%` }}
                 className={cn(
@@ -106,12 +106,12 @@ export function Ecosystem() {
                   i === active ? "border-copper text-navy-foreground" : "border-transparent text-navy-foreground/55 hover:text-navy-foreground",
                 )}
               >
-                <span className="mr-2 font-mono text-xs text-copper-bright">{c.index}</span>
+                <span className="mr-2 font-mono text-xs text-copper-bright">{c.index}</span>{" "}
                 {c.name}
               </button>
             ))}
           </div>
-          <div id="eco-panel" role="tabpanel" aria-labelledby={`eco-tab-${cap.id}`} key={cap.id} className="mt-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+          <div id="eco-panel" role="tabpanel" tabIndex={0} aria-labelledby={`eco-tab-${cap.id}`} key={cap.id} className="mt-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <h3 className="text-h3 max-w-lg">{cap.headline}</h3>
             <dl className="mt-8 grid gap-6 border-t border-navy-foreground/15 pt-8">
               {[

@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { capabilities } from "@/content/capabilities";
 import { cn } from "@/lib/utils";
 import { Wordmark } from "./Mark360";
@@ -8,10 +9,12 @@ import { Wordmark } from "./Mark360";
 const navLink = "text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
 
 export function SiteHeader() {
+  const hydrated = useHydrated();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [platformOpen, setPlatformOpen] = useState(false);
   const platformRef = useRef<HTMLDivElement>(null);
+  const platformButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -22,7 +25,12 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!platformOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlatformOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPlatformOpen(false);
+        platformButton.current?.focus();
+      }
+    };
     const onClick = (e: MouseEvent) => {
       if (platformRef.current && !platformRef.current.contains(e.target as Node)) setPlatformOpen(false);
     };
@@ -33,10 +41,6 @@ export function SiteHeader() {
       document.removeEventListener("mousedown", onClick);
     };
   }, [platformOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-  }, [menuOpen]);
 
   const close = () => {
     setMenuOpen(false);
@@ -59,9 +63,12 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          <div ref={platformRef} className="relative">
+          <div ref={platformRef} className="relative" onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPlatformOpen(false);
+          }}>
             <button
               type="button"
+              ref={platformButton}
               aria-expanded={platformOpen}
               aria-controls="platform-menu"
               onClick={() => setPlatformOpen((o) => !o)}
@@ -109,47 +116,42 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <button
+        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+        <Dialog.Trigger asChild><button
           type="button"
+          disabled={!hydrated}
           className="inline-flex size-11 items-center justify-center lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((o) => !o)}
         >
           {menuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
-        </button>
-      </div>
-
-      {menuOpen ? (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-background lg:hidden">
-          <nav aria-label="Mobile" className="container-site flex flex-col py-6">
-            <p className="text-label text-muted-foreground">Platform</p>
-            <Link to="/platform" onClick={close} className="mt-3 border-b border-border py-3 text-2xl font-semibold tracking-tight">Overview</Link>
-            {capabilities.map((c) => (
-              <Link key={c.id} to="/platform/$capability" params={{ capability: c.id }} onClick={close} className="flex items-baseline gap-4 border-b border-border py-3 text-xl font-semibold tracking-tight">
-                <span className="text-label text-copper-ink">{c.index}</span>
-                {c.name}
-              </Link>
-            ))}
-            <div className="mt-8 flex flex-col">
-              {[
-                ["/solutions", "Solutions"],
-                ["/resources", "Resources"],
-                ["/about", "About"],
-                ["/readiness", "Assess readiness"],
-              ].map(([to, label]) => (
-                <Link key={to} to={to as "/solutions"} onClick={close} className="border-b border-border py-3 text-xl font-semibold tracking-tight">
-                  {label}
+        </button></Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-navy/30 lg:hidden" />
+          <Dialog.Content id="mobile-menu" aria-describedby={undefined} className="fixed inset-x-0 bottom-0 top-[4.5rem] z-50 overflow-y-auto bg-background lg:hidden">
+            <Dialog.Title className="sr-only">Mantle360 navigation</Dialog.Title>
+            <Dialog.Close aria-label="Close menu" className="absolute right-4 top-4 inline-flex size-11 items-center justify-center text-navy"><X aria-hidden /></Dialog.Close>
+            <nav aria-label="Mobile" className="container-site flex flex-col py-6">
+              <p className="text-label text-muted-foreground">Platform</p>
+              <Link to="/platform" onClick={close} className="mt-3 border-b border-border py-3 text-2xl font-semibold tracking-tight">Overview</Link>
+              {capabilities.map((c) => (
+                <Link key={c.id} to="/platform/$capability" params={{ capability: c.id }} onClick={close} className="flex items-baseline gap-4 border-b border-border py-3 text-xl font-semibold tracking-tight">
+                  <span className="text-label text-copper-ink">{c.index}</span>{c.name}
                 </Link>
               ))}
-            </div>
-            <Link to="/demo" onClick={close} className="mt-8 inline-flex h-14 items-center justify-center bg-primary font-semibold text-primary-foreground">
-              Book a Demonstration
-            </Link>
-          </nav>
-        </div>
-      ) : null}
+              <div className="mt-8 flex flex-col">
+                {([
+                  ["/solutions", "Solutions"], ["/resources", "Resources"], ["/about", "About"], ["/readiness", "Assess readiness"],
+                ] as const).map(([to, label]) => <Link key={to} to={to} onClick={close} className="border-b border-border py-3 text-xl font-semibold tracking-tight">{label}</Link>)}
+              </div>
+              <Link to="/demo" onClick={close} className="mt-8 inline-flex min-h-14 items-center justify-center bg-primary font-semibold text-primary-foreground">Book a Demonstration</Link>
+            </nav>
+          </Dialog.Content>
+        </Dialog.Portal>
+        </Dialog.Root>
+      </div>
+
     </header>
   );
 }

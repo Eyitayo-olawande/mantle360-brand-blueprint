@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demoRequestSchema, isPersonalEmail } from "@/lib/demo-schema";
+import { demoRequestSchema, isPersonalEmail, rejectedDemoSubmission } from "@/lib/demo-schema";
 
 const valid = {
   fullName: "Ada Obi", workEmail: "ada@company.com", organization: "Company Ltd", jobTitle: "HR Director",
@@ -22,5 +22,14 @@ describe("demo request validation", () => {
   it("flags personal email domains", () => {
     expect(isPersonalEmail("x@gmail.com")).toBe(true);
     expect(isPersonalEmail("x@company.com")).toBe(false);
+  });
+  it("never reports an unsaved fast submission as successful", () => {
+    expect(rejectedDemoSubmission({ elapsedMs: 2999 })).toEqual({ ok: false, error: "Your request wasn't sent. Please review your details and try again." });
+  });
+  it("allows a submission at the three-second threshold", () => {
+    expect(rejectedDemoSubmission({ elapsedMs: 3000 })).toBeNull();
+  });
+  it("does not report a filled honeypot as successful", () => {
+    expect(rejectedDemoSubmission({ elapsedMs: 9000, website: "bot.example" })?.ok).toBe(false);
   });
 });

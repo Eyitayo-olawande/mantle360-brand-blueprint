@@ -6,7 +6,7 @@ import { Challenges } from "@/components/home/Challenges";
 import { Ecosystem } from "@/components/home/Ecosystem";
 import { Showcase } from "@/components/home/Showcase";
 import { ContinuityExperience } from "@/components/home/ContinuityExperience";
-import { ValueStrata } from "@/components/home/ValueStrata";
+import { EnterpriseFoundation } from "@/components/product/EnterpriseFoundation";
 import { Industries } from "@/components/home/Industries";
 import { Outcomes } from "@/components/home/Outcomes";
 import { ResourcesPreview } from "@/components/home/ResourcesPreview";
@@ -36,7 +36,7 @@ function Index() {
       <Ecosystem />
       <Showcase />
       <ContinuityExperience />
-      <ValueStrata />
+      <EnterpriseFoundation />
       <Industries />
       <Outcomes />
       <ResourcesPreview items={resources} />

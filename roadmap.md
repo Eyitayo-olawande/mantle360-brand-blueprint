@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Enterprise brief: refine positioning, connected journey, outcomes and demo expectations
+- [x] Enterprise brief: present owner-confirmed governance, security, integrations and scale
+- [x] Enterprise brief: accessibility, SEO and desktop/tablet/mobile verification
+- [x] Demo QA: reject unsaved fast submissions honestly and verify a saved test request
 - [x] Design foundation, homepage, all pages, readiness assessment
 - [x] Demo requests saved to Lovable Cloud
 - [x] Refinement brief: audit homepage on desktop, tablet and mobile
@@ -7,5 +11,6 @@
 - [x] Refinement brief: strengthen industry positioning and conversion hierarchy
 - [x] Refinement brief: test keyboard navigation, forms and responsive layouts
 - [ ] Email alert to demo@mantle360.com — needs an email sending domain set up
-- [ ] Full QA pass (keyboard audit, sitemap.xml, per-page share images)
+- [x] Full QA pass: keyboard navigation, sitemap, metadata, 24 routes, forms and four screen sizes
+- [ ] Specific share images — awaiting approved public image assets; hosting preview remains the fallback
 - [ ] Waiting on user: analytics provider, logo, About facts, legal text, real resources (Strapi later)

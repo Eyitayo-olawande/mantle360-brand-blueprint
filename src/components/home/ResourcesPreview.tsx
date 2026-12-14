@@ -8,8 +8,9 @@ export function ResourcesPreview({ items }: { items: Resource[] }) {
     <Section tone="ivory" labelledBy="res-title">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
-          <Eyebrow>Resources</Eyebrow>
+          <Eyebrow>Insights and resources</Eyebrow>
           <h2 id="res-title" className="text-h2 mt-6 text-navy">Thinking on knowledge, people and performance.</h2>
+          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">Practical perspectives on preserving institutional memory, making learning deliberate and turning policy distribution into accountability.</p>
         </div>
         <CtaLink to="/resources" variant="ghost">All resources</CtaLink>
       </div>
