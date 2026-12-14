@@ -83,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mantle360 — The Intelligence Behind Organizational Performance" },
+      { title: "Mantle360 | The Intelligence Behind Organizational Performance" },
       { name: "description", content: "Mantle360 connects organizational knowledge, employee development, accountability and performance in one platform." },
       { name: "author", content: "Mantle360" },
       { property: "og:site_name", content: "Mantle360" },
-      { property: "og:title", content: "Mantle360 — The Intelligence Behind Organizational Performance" },
+      { property: "og:title", content: "Mantle360 | The Intelligence Behind Organizational Performance" },
       { property: "og:description", content: "Connecting knowledge, people and performance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

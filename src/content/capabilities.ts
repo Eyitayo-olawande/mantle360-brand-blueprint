@@ -38,7 +38,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Centralizing standard operating procedures", "Building a departmental knowledge base", "Preserving guidance before an experienced employee retires"],
     connects: ["learning", "compliance", "assessment"],
-    seoTitle: "Organizational Knowledge Management — Mantle360 Knowledge",
+    seoTitle: "Organizational Knowledge Management | Mantle360 Knowledge",
     seoDescription: "Centralize policies, procedures, guidelines and learning resources so institutional knowledge stays organized, current and accessible.",
   },
   {
@@ -60,7 +60,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Standardizing new-hire onboarding", "Role-based development paths", "Mandatory departmental training"],
     connects: ["knowledge", "assessment", "people"],
-    seoTitle: "Corporate Learning, Development & Employee Onboarding — Mantle360 Learning",
+    seoTitle: "Corporate Learning, Development & Employee Onboarding | Mantle360 Learning",
     seoDescription: "Structured onboarding, learning paths and departmental development with progress tracking for every employee.",
   },
   {
@@ -82,7 +82,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Post-onboarding knowledge checks", "Readiness before promotion or role change", "Verifying understanding of a new policy"],
     connects: ["learning", "knowledge", "insights"],
-    seoTitle: "Employee Assessment & Readiness Evaluation — Mantle360 Assessment",
+    seoTitle: "Employee Assessment & Readiness Evaluation | Mantle360 Assessment",
     seoDescription: "Evaluate aptitude, organizational knowledge, understanding and readiness with structured employee assessments.",
   },
   {
@@ -104,7 +104,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Rolling out an updated code of conduct", "Annual policy attestation", "Tracking mandatory training completion"],
     connects: ["knowledge", "learning", "insights"],
-    seoTitle: "Policy Acknowledgement & Attestation — Mantle360 Compliance",
+    seoTitle: "Policy Acknowledgement & Attestation | Mantle360 Compliance",
     seoDescription: "Distribute policies, capture acknowledgement and attestation, and keep evidence of accountability across your organization.",
   },
   {
@@ -126,7 +126,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Nominating high-potential employees for programs", "Assigning development by department", "Preparing successors for critical roles"],
     connects: ["learning", "assessment", "insights"],
-    seoTitle: "Employee Capability Development — Mantle360 People",
+    seoTitle: "Employee Capability Development | Mantle360 People",
     seoDescription: "Employee records, development assignments, learning nominations and capability management in one connected platform.",
   },
   {
@@ -148,7 +148,7 @@ export const capabilities: Capability[] = [
     ],
     useCases: ["Board and executive reporting on learning", "Monitoring policy acknowledgement", "Identifying departmental capability gaps"],
     connects: ["assessment", "compliance", "people"],
-    seoTitle: "Organizational Performance Insights & Reporting — Mantle360 Insights",
+    seoTitle: "Organizational Performance Insights & Reporting | Mantle360 Insights",
     seoDescription: "Management visibility into learning, assessments, policy acknowledgement and capability gaps across your organization.",
   },
 ];

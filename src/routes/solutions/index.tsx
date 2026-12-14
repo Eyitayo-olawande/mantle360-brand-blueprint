@@ -8,7 +8,7 @@ import { Closing } from "@/components/home/Closing";
 export const Route = createFileRoute("/solutions/")({
   head: () => ({
     meta: [
-      { title: "Solutions by Industry — Mantle360" },
+      { title: "Solutions by Industry | Mantle360" },
       { name: "description", content: "How organizations in financial services, healthcare, manufacturing, education, professional services and government apply Mantle360." },
       { property: "og:title", content: "Mantle360 Solutions by Industry" },
       { property: "og:description", content: "Built for organizations. Adaptable across industries." },

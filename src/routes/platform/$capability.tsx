@@ -21,7 +21,7 @@ export const Route = createFileRoute("/platform/$capability")({
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Capability not found — Mantle360" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Capability not found | Mantle360" }, { name: "robots", content: "noindex" }],
   }),
   component: CapabilityPage,
   notFoundComponent: () => (

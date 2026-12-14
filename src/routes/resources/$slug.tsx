@@ -20,7 +20,7 @@ export const Route = createFileRoute("/resources/$slug")({
           { name: "twitter:card", content: "summary_large_image" },
           ...(loaderData.placeholder ? [{ name: "robots", content: "noindex" }] : []),
         ]
-      : [{ title: "Resource not found — Mantle360" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Resource not found | Mantle360" }, { name: "robots", content: "noindex" }],
   }),
   component: ArticlePage,
   notFoundComponent: () => <Section><h1 className="text-h2 text-navy">Resource not found.</h1><Link to="/resources" className="mt-6 inline-block font-semibold text-primary">All resources →</Link></Section>,

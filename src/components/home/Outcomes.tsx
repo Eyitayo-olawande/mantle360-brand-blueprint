@@ -6,7 +6,7 @@ const outcomes = [
   ["Strengthen policy accountability", "Acknowledgement records show who accepted a policy, while assessments check understanding."],
   ["Make learning progress measurable", "Completion and departmental reporting make development activity visible."],
   ["Improve organizational readiness", "Assessment results help identify where people need further preparation."],
-  ["Understand performance", "Connected learning, assessment and policy measures inform management follow-up—not a guarantee of business results."],
+  ["Understand performance", "Connected learning, assessment and policy measures inform management follow-up, not a guarantee of business results."],
 ];
 
 function Glyph({ i }: { i: number }) {

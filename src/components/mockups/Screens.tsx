@@ -73,7 +73,7 @@ export function ComplianceScreen() {
       <div className="grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <div className="border-b border-border p-5 sm:border-b-0 sm:border-r">
           <p className="inline-block bg-copper/15 px-2 py-0.5 text-[11px] font-semibold text-navy">Updated policy</p>
-          <p className="mt-2 text-base font-semibold text-navy">Code of Conduct — 2026 revision</p>
+          <p className="mt-2 text-base font-semibold text-navy">Code of Conduct, 2026 revision</p>
           <div className="mt-3 space-y-1.5" aria-hidden>
             {[100, 92, 96, 70, 88, 60].map((w, i) => <div key={i} className="h-1.5 bg-mist" style={{ width: `${w}%` }} />)}
           </div>

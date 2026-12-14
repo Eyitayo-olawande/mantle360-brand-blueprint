@@ -15,7 +15,7 @@ export const Route = createFileRoute("/demo")({
   validateSearch: z.object({ source: z.string().optional(), score: z.number().optional() }),
   head: () => ({
     meta: [
-      { title: "Request a Demonstration — Mantle360" },
+      { title: "Request a Demonstration | Mantle360" },
       { name: "description", content: "Book a personalized demonstration of Mantle360, the organizational knowledge and capability platform." },
       { property: "og:title", content: "Request a Mantle360 Demonstration" },
       { property: "og:description", content: "See how Mantle360 connects knowledge, people and performance." },

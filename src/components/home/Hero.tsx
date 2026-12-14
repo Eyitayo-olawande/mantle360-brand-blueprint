@@ -15,7 +15,7 @@ export function Hero() {
             <em className="font-medium italic text-copper-ink">remember.</em>
           </h1>
           <p className="text-lead mt-8 max-w-[38rem] text-muted-foreground">
-            Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights in one configurable platform—not just a place to deliver courses.
+            Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights in one configurable platform, not just a place to deliver courses.
           </p>
           <p className="mt-4 max-w-[38rem] text-muted-foreground">Connect the knowledge, people and capabilities that move your organization forward.</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">

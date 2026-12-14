@@ -12,7 +12,7 @@ export const Route = createFileRoute("/resources/")({
   validateSearch: z.object({ format: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Resources — Insights on Knowledge, Learning & Performance | Mantle360" },
+      { title: "Resources: Insights on Knowledge, Learning & Performance | Mantle360" },
       { name: "description", content: "Articles, guides and insights on institutional knowledge management, employee onboarding, policy acknowledgement and capability development." },
       { property: "og:title", content: "Mantle360 Resources" },
       { property: "og:description", content: "Thinking on knowledge, people and performance." },

@@ -4,10 +4,10 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Use — Mantle360" },
+      { title: "Terms of Use | Mantle360" },
       { name: "description", content: "Terms governing use of the Mantle360 website." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Terms of Use — Mantle360" },
+      { property: "og:title", content: "Terms of Use | Mantle360" },
       { property: "og:description", content: "Terms governing use of the Mantle360 website." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

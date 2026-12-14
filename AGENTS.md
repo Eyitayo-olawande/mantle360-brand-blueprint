@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Site copy uses US English spelling. Why: owner's choice.
+- Site copy never uses em dashes; use commas, colons or " | " in titles. Why: owner preference.
 - Brand colors are tokens in src/styles.css (navy, teal, copper, ivory, mist, slate); teal is the only action color, copper is accent only. Why: brand system.
 - Page content lives in src/content/*.ts; company facts left null in src/content/company.ts hide their sections. Why: facts arrive later.
 - Resources are read only through src/lib/cms (getResources/getResource), shaped like a Strapi collection. Why: Strapi will replace the local adapter.

@@ -52,7 +52,7 @@ export function ContinuityExperience() {
         <div className="lg:col-span-5">
           <Eyebrow>The Knowledge Continuity Experience</Eyebrow>
           <h2 id="continuity-title" className="text-h2 mt-6 text-navy">What leaves when someone leaves?</h2>
-          <p className="text-lead mt-6 max-w-md text-muted-foreground">Institutional memory needs more than a last-minute handover. Explore an illustrative transition—and what structured knowledge capture can preserve.</p>
+          <p className="text-lead mt-6 max-w-md text-muted-foreground">Institutional memory needs more than a last-minute handover. Explore an illustrative transition and what structured knowledge capture can preserve.</p>
 
           <div role="group" aria-label="Scenario steps" className="mt-10 grid grid-cols-4 border border-navy/20">
             {steps.map((st, i) => (

@@ -15,9 +15,9 @@ import { Closing, ReadinessTeaser } from "@/components/home/Closing";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mantle360 — Organizational Knowledge & Capability Platform" },
-      { name: "description", content: "Preserve institutional knowledge, develop people, strengthen policy accountability and see organizational capability — in one connected platform." },
-      { property: "og:title", content: "Mantle360 — The Intelligence Behind Organizational Performance" },
+      { title: "Mantle360 | Organizational Knowledge & Capability Platform" },
+      { name: "description", content: "Preserve institutional knowledge, develop people, strengthen policy accountability and see organizational capability in one connected platform." },
+      { property: "og:title", content: "Mantle360 | The Intelligence Behind Organizational Performance" },
       { property: "og:description", content: "Your organization knows more than its systems can remember. Mantle360 connects knowledge, people and performance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -13,7 +13,7 @@ export function SiteFooter() {
             <p className="text-h3 max-w-sm text-navy-foreground">{company.tagline}</p>
             <p className="mt-4 text-sm text-navy-foreground/60">{company.positioning}</p>
             <p className="mt-8 text-sm text-navy-foreground/75">
-              Enterprise pricing — <Link to="/demo" className="text-teal-bright underline underline-offset-4">contact us for details</Link>.
+              Enterprise pricing: <Link to="/demo" className="text-teal-bright underline underline-offset-4">contact us for details</Link>.
             </p>
             <a href={`mailto:${company.demoEmail}`} className="mt-2 block text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
           </div>

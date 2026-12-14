@@ -4,10 +4,10 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Mantle360" },
+      { title: "Privacy Policy | Mantle360" },
       { name: "description", content: "How Mantle360 collects, uses and protects personal data." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Privacy Policy — Mantle360" },
+      { property: "og:title", content: "Privacy Policy | Mantle360" },
       { property: "og:description", content: "How Mantle360 collects, uses and protects personal data." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

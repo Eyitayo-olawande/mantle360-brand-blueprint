@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/readiness")({
   head: () => ({
     meta: [
-      { title: "How Connected Is Your Organization's Knowledge? — Readiness Self-Assessment | Mantle360" },
+      { title: "How Connected Is Your Organization's Knowledge? Readiness Self-Assessment | Mantle360" },
       { name: "description", content: "A free, indicative self-assessment of knowledge management, employee learning, policy accountability, knowledge continuity and capability visibility." },
       { property: "og:title", content: "How connected is your organization's knowledge?" },
       { property: "og:description", content: "Take the 5-minute indicative self-assessment." },
@@ -43,7 +43,7 @@ function ReadinessPage() {
     <>
       <PageHero eyebrow="Readiness self-assessment" title="How connected is your organization's knowledge?" lead="Twenty statements across five areas. Rate how well each describes your organization today. It takes about five minutes." />
       <Section tone="white">
-        <p className="border-l-2 border-copper bg-ivory px-4 py-3 text-sm">Indicative self-assessment — not an audited or certified organizational rating. Your answers stay in your browser and are not sent anywhere.</p>
+        <p className="border-l-2 border-copper bg-ivory px-4 py-3 text-sm">Indicative self-assessment, not an audited or certified organizational rating. Your answers stay in your browser and are not sent anywhere.</p>
 
         <ol className="mt-10 grid grid-cols-6 gap-1" aria-label="Progress">
           {[...areas.map((a) => a.name), "Results"].map((n, i) => (
@@ -67,7 +67,7 @@ function ReadinessPage() {
                         const checked = answers[area.id]?.[qi] === v;
                         return (
                           <label key={label} className={cn("cursor-pointer border px-2 py-3 text-center text-xs font-medium transition-colors sm:text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary", checked ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-navy")}>
-                            <input type="radio" aria-label={`${v} — ${label}`} className="sr-only" name={`${area.id}-${qi}`} checked={checked} onChange={() => setAnswer(area.id, qi, v)} />
+                            <input type="radio" aria-label={`${v}: ${label}`} className="sr-only" name={`${area.id}-${qi}`} checked={checked} onChange={() => setAnswer(area.id, qi, v)} />
                             <span className="block font-mono text-[10px] opacity-60">{v}</span>
                             {label}
                           </label>

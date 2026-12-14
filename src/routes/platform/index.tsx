@@ -10,7 +10,7 @@ import { EnterpriseFoundation } from "@/components/product/EnterpriseFoundation"
 export const Route = createFileRoute("/platform/")({
   head: () => ({
     meta: [
-      { title: "The Mantle360 Platform — Knowledge, Learning, Assessment, Compliance, People, Insights" },
+      { title: "The Mantle360 Platform | Knowledge, Learning, Assessment, Compliance, People, Insights" },
       { name: "description", content: "One connected platform for organizational knowledge management, corporate learning, assessment, policy acknowledgement, capability development and insights." },
       { property: "og:title", content: "The Mantle360 Platform" },
       { property: "og:description", content: "One connected platform. Six organizational capabilities." },
@@ -27,7 +27,7 @@ function PlatformPage() {
       <PageHero
         eyebrow="The platform"
         title={<>Beyond an LMS or document library. <span className="text-muted-foreground">One connected organizational platform.</span></>}
-        lead="An LMS organizes courses. A document library stores information. Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights—so leaders can see development and readiness together."
+        lead="Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights, so leaders can see development and readiness together."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink to="/demo">Book a Demonstration</CtaLink>
@@ -48,7 +48,7 @@ function PlatformPage() {
             </Reveal>
           ))}
         </ol>
-        <p className="mt-10 text-sm text-muted-foreground">Enterprise pricing — <Link to="/demo" className="font-semibold text-primary underline underline-offset-4">contact us for details</Link>.</p>
+        <p className="mt-10 text-sm text-muted-foreground">Enterprise pricing: <Link to="/demo" className="font-semibold text-primary underline underline-offset-4">contact us for details</Link>.</p>
       </Section>
       <Ecosystem />
       <EnterpriseFoundation />

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/solutions/$industry")({
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Industry not found — Mantle360" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Industry not found | Mantle360" }, { name: "robots", content: "noindex" }],
   }),
   component: IndustryPage,
   notFoundComponent: () => <Section><h1 className="text-h2 text-navy">Industry not found.</h1><Link to="/solutions" className="mt-6 inline-block font-semibold text-primary">All industries →</Link></Section>,
