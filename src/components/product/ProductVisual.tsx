@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import type { CapabilityId } from "@/content/capabilities";
 import { Mark360 } from "@/components/site/Mark360";
 import { cn } from "@/lib/utils";
-import knowledgeAsset from "@/assets/mantle360-admin-dashboard.webp.asset.json";
+import knowledgeAsset from "@/assets/mantle360-admin-dashboard-full.webp.asset.json";
 import learningAsset from "@/assets/mantle360-learning.webp.asset.json";
 import assessmentAsset from "@/assets/mantle360-assessment.webp.asset.json";
 import complianceAsset from "@/assets/mantle360-compliance.webp.asset.json";
@@ -14,8 +14,8 @@ const screens: Record<CapabilityId, { src: string; title: string; alt: string; w
     src: knowledgeAsset.url,
     title: "Administrator dashboard",
     alt: "Mantle360 administrator dashboard showing library resources, learning paths, assignments and the organizational learning journey.",
-    width: 1723,
-    height: 913,
+    width: 1265,
+    height: 800,
   },
   learning: {
     src: learningAsset.url,
