@@ -4,7 +4,7 @@ import { HeroLattice } from "./HeroLattice";
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-background">
-      <div className="container-site grid items-center gap-12 pb-20 pt-12 md:pt-20 lg:grid-cols-12 lg:gap-6 lg:pb-32">
+      <div className="container-site grid items-center gap-12 pb-20 pt-4 md:pt-4 lg:grid-cols-12 lg:gap-6 lg:pb-32">
         <div className="lg:col-span-7">
           <p className="text-label flex items-center gap-3 text-muted-foreground">
             <span className="inline-block size-1.5 bg-copper" aria-hidden />

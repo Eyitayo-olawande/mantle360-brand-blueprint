@@ -42,8 +42,8 @@ export function SiteFooter() {
             </FooterCol>
           </div>
         </div>
-        <div aria-hidden className="mt-20 flex items-end gap-4 overflow-hidden text-navy-foreground/[0.07]">
-          <span className="select-none text-[clamp(4rem,17vw,16rem)] font-bold leading-[0.8] tracking-[-0.06em]">MANTLE360</span>
+        <div aria-hidden className="mt-20 flex items-end gap-4 overflow-hidden [container-type:inline-size] text-navy-foreground/[0.07]">
+          <span className="select-none whitespace-nowrap text-[18.5cqw] font-bold leading-[0.8] tracking-[-0.06em]">MANTLE360</span>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-navy-foreground/10 pt-6 text-xs text-navy-foreground/55 sm:flex-row sm:items-center sm:justify-between">
           <span className="flex items-center gap-2"><Mark360 className="size-5" /> © {new Date().getFullYear()} {company.legalName ?? company.name}. All rights reserved.</span>
