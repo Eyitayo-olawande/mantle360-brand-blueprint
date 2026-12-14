@@ -27,7 +27,7 @@ function PlatformPage() {
       <PageHero
         eyebrow="The platform"
         title={<>Beyond an LMS or document library. <span className="text-muted-foreground">One connected organizational platform.</span></>}
-        lead="Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights, so leaders can see development and readiness together."
+        lead="An LMS organizes courses. A document library stores information. Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights, so leaders can see development and readiness together."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink to="/demo">Book a Demonstration</CtaLink>
