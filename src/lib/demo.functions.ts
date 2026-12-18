@@ -7,22 +7,19 @@ export const submitDemoRequest = createServerFn({ method: "POST" })
     const rejected = rejectedDemoSubmission(data);
     if (rejected) return rejected;
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("demo_requests").insert({
-      full_name: data.fullName,
-      work_email: data.workEmail,
-      organization: data.organization,
-      job_title: data.jobTitle,
-      industry: data.industry,
-      country: data.country,
-      goals: data.goals,
-      message: data.message ?? null,
-      consent: data.consent,
-      source: data.source ?? null,
-    });
-    if (error) {
+    try {
+      const { getDb } = await import("@/lib/db.server");
+      const sql = getDb();
+      await sql`
+        INSERT INTO public.demo_requests
+          (full_name, work_email, organization, job_title, industry, country, goals, message, consent, source)
+        VALUES
+          (${data.fullName}, ${data.workEmail}, ${data.organization}, ${data.jobTitle}, ${data.industry},
+           ${data.country}, ${data.goals}::text[], ${data.message ?? null}, ${data.consent}, ${data.source ?? null})
+      `;
+      return { ok: true };
+    } catch (error) {
       console.error("demo_requests insert failed", error);
       return { ok: false, error: "We couldn't send your request. Please try again." };
     }
-    return { ok: true };
   });
