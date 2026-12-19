@@ -2,55 +2,51 @@ import { ExternalLink } from "lucide-react";
 import type { CapabilityId } from "@/content/capabilities";
 import { Mark360 } from "@/components/site/Mark360";
 import { cn } from "@/lib/utils";
-import knowledgeAsset from "@/assets/mantle360-admin-dashboard-full.webp.asset.json";
-import learningAsset from "@/assets/mantle360-learning.webp.asset.json";
-import assessmentAsset from "@/assets/mantle360-assessment.webp.asset.json";
-import complianceAsset from "@/assets/mantle360-compliance.webp.asset.json";
-import peopleAsset from "@/assets/mantle360-people.webp.asset.json";
-import insightsAsset from "@/assets/mantle360-insights.webp.asset.json";
+// Screenshots are served from public/images/product, so the site does not depend on Lovable's asset host.
+const screenshot = (name: string) => `/images/product/${name}.webp`;
 
 const screens: Record<CapabilityId, { src: string; title: string; alt: string; width: number; height: number }> = {
   knowledge: {
-    src: knowledgeAsset.url,
+    src: screenshot("mantle360-admin-dashboard-full"),
     title: "Administrator dashboard",
     alt: "Mantle360 administrator dashboard showing library resources, learning paths, assignments and the organizational learning journey.",
     width: 1265,
     height: 800,
   },
   learning: {
-    src: learningAsset.url,
+    src: screenshot("mantle360-learning"),
     title: "Learning paths",
     alt: "Mantle360 learning paths organized by department, with controls for creating a new organization-wide or departmental path.",
-    width: 1491,
-    height: 897,
+    width: 1617,
+    height: 973,
   },
   assessment: {
-    src: assessmentAsset.url,
+    src: screenshot("mantle360-assessment"),
     title: "Aptitude tests",
     alt: "Mantle360 aptitude test administration showing question counts, assignments, pass marks, durations and links to results.",
-    width: 1552,
-    height: 902,
+    width: 1645,
+    height: 956,
   },
   compliance: {
-    src: complianceAsset.url,
+    src: screenshot("mantle360-compliance"),
     title: "Knowledge requirements",
     alt: "Mantle360 required-reading rules for a published library item, targeted by department, role level and unit.",
-    width: 1559,
-    height: 899,
+    width: 1652,
+    height: 952,
   },
   people: {
-    src: peopleAsset.url,
+    src: screenshot("mantle360-people"),
     title: "Training nominations",
     alt: "Mantle360 training nominations showing pending requests, review actions and approved development nominations.",
-    width: 1472,
-    height: 849,
+    width: 1652,
+    height: 952,
   },
   insights: {
-    src: insightsAsset.url,
+    src: screenshot("mantle360-insights"),
     title: "Reports and insights",
     alt: "Mantle360 reports and insights showing organization-wide learning, compliance and assessment measures with six report areas.",
-    width: 1486,
-    height: 876,
+    width: 1633,
+    height: 963,
   },
 };
 
