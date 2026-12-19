@@ -81,30 +81,43 @@
   --color-ivory: var(--ivory);
   --color-mist: var(--mist);
   --color-slate: var(--slate);
+  --color-graphite: var(--graphite);
+  --color-ash: var(--ash);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.125rem;
-  --navy: oklch(0.282 0.03 250);
-  --navy-deep: oklch(0.235 0.028 250);
-  --navy-foreground: oklch(0.965 0.007 85);
-  --teal: oklch(0.47 0.08 186);
-  --teal-bright: oklch(0.68 0.09 186);
-  --copper: oklch(0.64 0.085 58);
-  --copper-ink: oklch(0.5145 0.0793 56.55);
-  --copper-bright: oklch(0.6876 0.0852 59.65);
-  --ivory: oklch(0.965 0.007 85);
-  --mist: oklch(0.932 0.007 180);
-  --slate: oklch(0.53 0.025 250);
+  /*
+   * Brand palette (from the Mantle360 Brand Colour Palette). Hex values in comments.
+   * Token names are kept from the earlier design, so "ivory" now holds Cloud, and "mist" is a
+   * lighter tint of Ash Grey for large fills.
+   * Derived shades exist only where the exact brand color fails contrast as text:
+   *   copper-ink: copper text on light surfaces (brand copper is 3.0:1 there, this is 5.5:1)
+   *   teal-bright: teal text on navy (brand teal is 3.2:1 there, this is 7.6:1)
+   *   slate: secondary text, a Graphite-family gray
+   */
+  --navy: oklch(0.240 0.060 257.3); /* Midnight Navy #0B1F3B */
+  --navy-deep: oklch(0.196 0.045 257.1); /* deeper navy for the footer, #071529 */
+  --navy-foreground: oklch(0.984 0.003 247.9); /* Cloud #F8FAFC */
+  --teal: oklch(0.523 0.089 188.7); /* Mantle Teal #0A7A74 */
+  --teal-bright: oklch(0.742 0.118 187.2); /* #34C3B8 */
+  --copper: oklch(0.666 0.157 58.3); /* Copper Orange #D97706 */
+  --copper-ink: oklch(0.524 0.140 48.1); /* #A84B06 */
+  --copper-bright: oklch(0.666 0.157 58.3); /* brand copper, 5.2:1 or better on navy */
+  --ivory: oklch(0.984 0.003 247.9); /* Cloud #F8FAFC */
+  --mist: oklch(0.957 0.006 255.5); /* #EEF1F5 */
+  --ash: oklch(0.928 0.006 264.5); /* Ash Grey #E5E7EB */
+  --graphite: oklch(0.278 0.030 256.8); /* Graphite #1F2937 */
+  --slate: oklch(0.446 0.026 256.8); /* #4B5563 */
 
   --background: var(--ivory);
-  --foreground: var(--navy);
+  --foreground: var(--graphite);
   --card: oklch(1 0 0);
-  --card-foreground: var(--navy);
+  --card-foreground: var(--graphite);
   --popover: oklch(1 0 0);
-  --popover-foreground: var(--navy);
+  --popover-foreground: var(--graphite);
   --primary: var(--teal);
   --primary-foreground: oklch(1 0 0);
   --secondary: var(--mist);
@@ -115,8 +128,8 @@
   --accent-foreground: var(--navy);
   --destructive: oklch(0.55 0.19 27);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0.01 220);
-  --input: oklch(0.82 0.012 220);
+  --border: var(--ash);
+  --input: oklch(0.638 0.022 260.2); /* #848C99, 3.2:1 against Cloud for form field outlines */
   --ring: var(--teal);
   --chart-1: var(--teal);
   --chart-2: var(--copper);

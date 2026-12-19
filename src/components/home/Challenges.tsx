@@ -54,7 +54,7 @@ export function Challenges() {
                     onClick={() => setOpen(isOpen ? -1 : i)}
                     className="group grid w-full grid-cols-[3.5rem_minmax(0,1fr)_auto] items-start gap-4 py-7 text-left md:grid-cols-[6rem_minmax(0,1fr)_auto] md:py-9"
                   >
-                    <span className={cn("font-mono text-3xl tracking-tight transition-colors md:text-5xl", isOpen ? "text-copper-ink" : "text-navy/25 group-hover:text-navy/50")}>
+                    <span className={cn("font-mono text-3xl tracking-tight transition-colors md:text-5xl", isOpen ? "text-copper-ink" : "text-navy/45 group-hover:text-navy/70")}>
                       0{i + 1}
                     </span>
                     <span className={cn("text-h3 transition-colors", isOpen ? "text-navy" : "text-navy/70 group-hover:text-navy")}>{c.title}</span>

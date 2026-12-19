@@ -12,7 +12,7 @@ export function Hero() {
           </p>
           <h1 id="hero-title" className="text-display mt-8 text-navy">
             Your organization knows more than its systems can{" "}
-            <em className="font-medium italic text-copper-ink">remember.</em>
+            <em className="font-medium italic text-copper">remember.</em>
           </h1>
           <p className="text-lead mt-8 max-w-[38rem] text-muted-foreground">
             Mantle360 connects knowledge, learning, assessment, policy accountability, people and insights in one configurable platform, not just a place to deliver courses.
