@@ -1,0 +1,28 @@
+[Unit]
+Description=Mantle360 website
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=mantle360
+Group=mantle360
+WorkingDirectory=/var/www/mantle360-website
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3100
+Environment=FRAME_PROTECTION=on
+# Holds DATABASE_URL. Created by provision.sh, readable by root only.
+EnvironmentFile=/etc/mantle360-web.env
+ExecStart=/usr/bin/node .output/server/index.mjs
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# The app only reads its own files and talks to localhost.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
