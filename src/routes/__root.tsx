@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { company } from "@/content/company";
 
 function NotFoundComponent() {
   return (
@@ -75,11 +76,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const shareImage = `${company.siteUrl}/images/brand/og-image.png`;
+
+// Organization data for search engines. Only facts that are published on the site.
+const organizationJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  url: company.siteUrl,
+  logo: `${company.siteUrl}/images/brand/logo.png`,
+  slogan: company.tagline,
+  email: company.demoEmail,
+});
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Each content route, / included, must still set its own head() for its title and description.
+    // og:image and twitter:image here are a deliberate brand-wide default (the logo card): every page
+    // without its own preview image shows it. A route can override them with its own.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -91,13 +105,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Connecting knowledge, people and performance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: shareImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Mantle360 logo" },
+      { name: "twitter:image", content: shareImage },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/images/brand/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/images/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/images/brand/apple-touch-icon.png" },
       { rel: "sitemap", href: "/sitemap.xml", type: "application/xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -106,6 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap",
       },
     ],
+    scripts: [{ type: "application/ld+json", children: organizationJsonLd }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

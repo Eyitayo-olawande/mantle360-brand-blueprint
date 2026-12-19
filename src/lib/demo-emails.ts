@@ -75,13 +75,15 @@ export function buildAcknowledgement(
     "Mantle360",
     "Organizational Knowledge & Capability Platform",
   ].join("\n");
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#14213d;max-width:560px">
+  const logoUrl = `${meta.siteUrl}/images/brand/logo-email.png`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#1F2937;max-width:560px;background:#ffffff;padding:24px">
+<p style="margin:0 0 24px"><img src="${escapeHtml(logoUrl)}" width="180" alt="Mantle360" style="display:block;border:0;height:auto"></p>
 <p>Hello ${escapeHtml(name)},</p>
 <p>Thank you for requesting a Mantle360 demonstration. We have received your request, and a member of our team will contact you at this email address to arrange a time.</p>
 <p><strong>Here is what you asked us to focus on</strong><br>Areas to improve: ${escapeHtml(goals)}<br>Industry: ${escapeHtml(data.industry)}<br>Country: ${escapeHtml(data.country)}</p>
 <p>If you would like to add anything, reply to this email.</p>
-<p style="color:#555;font-size:13px">If you did not make this request, you can ignore this message, or write to ${escapeHtml(meta.contactEmail)} and we will delete it. <a href="${escapeHtml(privacyUrl)}">How we handle your information</a>.</p>
-<p><strong>Mantle360</strong><br>Organizational Knowledge &amp; Capability Platform</p>
+<p style="color:#4B5563;font-size:13px">If you did not make this request, you can ignore this message, or write to ${escapeHtml(meta.contactEmail)} and we will delete it. <a href="${escapeHtml(privacyUrl)}" style="color:#0A7A74">How we handle your information</a>.</p>
+<p style="color:#0B1F3B"><strong>Mantle360</strong><br>Organizational Knowledge &amp; Capability Platform</p>
 </div>`;
   return { subject: "We received your Mantle360 demonstration request", text, html };
 }

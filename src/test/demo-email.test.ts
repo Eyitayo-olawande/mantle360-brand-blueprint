@@ -53,6 +53,9 @@ describe("email templates", () => {
     }
     expect(text).toContain("https://mantle360.com/privacy");
     expect(text).not.toContain("\u2014");
+    // The logo is a hosted PNG with alt text, so the message still reads when images are blocked.
+    expect(html).toContain('src="https://mantle360.com/images/brand/logo-email.png"');
+    expect(html).toContain('alt="Mantle360"');
   });
 });
 
