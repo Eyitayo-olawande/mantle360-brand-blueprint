@@ -1,9 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { demoRequestSchema, rejectedDemoSubmission } from "./demo-schema";
+import { clientKey, createRateLimiter } from "./rate-limit";
+
+// At most 5 submissions per connection every 10 minutes, to slow automated abuse.
+const demoLimiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
 
 export const submitDemoRequest = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => demoRequestSchema.parse(d))
   .handler(async ({ data }): Promise<{ ok: true } | { ok: false; error: string }> => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { allowed } = demoLimiter(clientKey(getRequest().headers));
+    if (!allowed) return { ok: false, error: "Too many requests from your connection. Please try again in a few minutes." };
+
     const rejected = rejectedDemoSubmission(data);
     if (rejected) return rejected;
 
