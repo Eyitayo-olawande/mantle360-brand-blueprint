@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { capabilities } from "@/content/capabilities";
 import { industries } from "@/content/industries";
 import { company } from "@/content/company";
-import { Mark360 } from "./Mark360";
+import { Logo, LogoMark } from "./Logo";
 
 export function SiteFooter() {
   return (
@@ -10,6 +10,7 @@ export function SiteFooter() {
       <div className="container-site pt-20 pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
+            <Logo tone="dark" className="mb-8 h-9 w-auto md:h-10" />
             <p className="text-h3 max-w-sm text-navy-foreground">{company.tagline}</p>
             <p className="mt-4 text-sm text-navy-foreground/60">{company.positioning}</p>
             <p className="mt-8 text-sm text-navy-foreground/75">
@@ -46,7 +47,7 @@ export function SiteFooter() {
           <span className="select-none whitespace-nowrap text-[18.5cqw] font-bold leading-[0.8] tracking-[-0.06em]">MANTLE360</span>
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-navy-foreground/10 pt-6 text-xs text-navy-foreground/55 sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-2"><Mark360 className="size-5" /> © {new Date().getFullYear()} {company.legalName ?? company.name}. All rights reserved.</span>
+          <span className="flex items-center gap-2"><LogoMark tone="dark" className="h-5 w-auto" /> © {new Date().getFullYear()} {company.legalName ?? company.name}. All rights reserved.</span>
           <span>{company.category}</span>
         </div>
       </div>

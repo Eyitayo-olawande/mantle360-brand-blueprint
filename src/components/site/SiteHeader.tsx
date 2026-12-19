@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { capabilities } from "@/content/capabilities";
 import { cn } from "@/lib/utils";
-import { Wordmark } from "./Mark360";
+import { Logo } from "./Logo";
 
-const navLink = "text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
+const navLink = "whitespace-nowrap text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
 
 export function SiteHeader() {
   const hydrated = useHydrated();
@@ -57,12 +57,12 @@ export function SiteHeader() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         Skip to content
       </a>
-      <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
-        <Link to="/" aria-label="Mantle360 home" className="text-navy" onClick={close}>
-          <Wordmark />
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-4 xl:gap-6">
+        <Link to="/" aria-label="Mantle360 home" className="flex shrink-0 items-center" onClick={close}>
+          <Logo tone="light" eager className="h-8 w-auto xl:h-9" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-8">
           <div ref={platformRef} className="relative" onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPlatformOpen(false);
           }}>
@@ -109,9 +109,9 @@ export function SiteHeader() {
           <Link to="/about" className={navLink}>About</Link>
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-4 whitespace-nowrap lg:flex xl:gap-5">
           <Link to="/readiness" className={navLink}>Assess readiness</Link>
-          <Link to="/demo" className="inline-flex h-11 items-center bg-primary px-5 text-[0.92rem] font-semibold text-primary-foreground transition-colors hover:bg-navy">
+          <Link to="/demo" className="inline-flex h-11 items-center whitespace-nowrap bg-primary px-4 text-[0.92rem] xl:px-5 font-semibold text-primary-foreground transition-colors hover:bg-navy">
             Book a Demonstration
           </Link>
         </div>

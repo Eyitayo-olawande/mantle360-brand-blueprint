@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
+import { r2 } from "@/lib/utils";
 import { CtaLink } from "@/components/site/primitives";
-import { Mark360 } from "@/components/site/Mark360";
+import { LogoMark } from "@/components/site/Logo";
 import { company } from "@/content/company";
 
 export function ReadinessTeaser() {
   return (
     <section aria-label="Readiness self-assessment" className="border-y border-border bg-card">
       <Link to="/readiness" className="container-site group grid items-center gap-4 py-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-8">
-        <Mark360 className="size-10 text-navy" />
+        <LogoMark tone="light" className="h-10 w-auto" />
         <p className="text-xl font-semibold tracking-tight text-navy md:text-2xl">
           How connected is your organization's knowledge? <span className="text-muted-foreground">Take the 5-minute self-assessment.</span>
         </p>
@@ -27,8 +28,8 @@ export function Closing() {
           const a = ((d - 90) * Math.PI) / 180;
           return (
             <g key={d}>
-              <line x1="400" y1="400" x2={400 + 320 * Math.cos(a)} y2={400 + 320 * Math.sin(a)} stroke="currentColor" />
-              <circle cx={400 + 320 * Math.cos(a)} cy={400 + 320 * Math.sin(a)} r="8" fill="currentColor" />
+              <line x1="400" y1="400" x2={r2(400 + 320 * Math.cos(a))} y2={r2(400 + 320 * Math.sin(a))} stroke="currentColor" />
+              <circle cx={r2(400 + 320 * Math.cos(a))} cy={r2(400 + 320 * Math.sin(a))} r="8" fill="currentColor" />
             </g>
           );
         })}

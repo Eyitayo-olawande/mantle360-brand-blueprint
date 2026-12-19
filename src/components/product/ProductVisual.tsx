@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import type { CapabilityId } from "@/content/capabilities";
-import { Mark360 } from "@/components/site/Mark360";
+import { LogoMark } from "@/components/site/Logo";
 import { cn } from "@/lib/utils";
 // Screenshots are served from public/images/product, so the site does not depend on Lovable's asset host.
 const screenshot = (name: string) => `/images/product/${name}.webp`;
@@ -56,7 +56,7 @@ export function ProductVisual({ capability, eager = false, className }: { capabi
     <figure className={cn("min-w-0", className)}>
       <div className="overflow-hidden border border-navy/20 bg-card shadow-[0_32px_70px_-38px_color-mix(in_oklab,var(--navy)_50%,transparent)]">
         <div className="flex items-center gap-3 border-b border-border bg-navy px-4 py-2.5 text-navy-foreground">
-          <Mark360 className="size-4 shrink-0" />
+          <LogoMark tone="dark" className="h-4 w-auto shrink-0" />
           <span className="truncate text-xs font-semibold tracking-tight">Mantle360 · {screen.title}</span>
           <span className="text-label ml-auto hidden text-[0.625rem] text-navy-foreground/60 sm:inline">Actual product</span>
         </div>
