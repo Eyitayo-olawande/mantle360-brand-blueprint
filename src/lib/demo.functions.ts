@@ -18,13 +18,18 @@ export const submitDemoRequest = createServerFn({ method: "POST" })
     try {
       const { getDb } = await import("@/lib/db.server");
       const sql = getDb();
+      // The id is generated here, so the row can be found again without reading stored data back.
+      const id = crypto.randomUUID();
       await sql`
         INSERT INTO public.demo_requests
-          (full_name, work_email, organization, job_title, industry, country, goals, message, consent, source)
+          (id, full_name, work_email, organization, job_title, industry, country, goals, message, consent, source)
         VALUES
-          (${data.fullName}, ${data.workEmail}, ${data.organization}, ${data.jobTitle}, ${data.industry},
+          (${id}, ${data.fullName}, ${data.workEmail}, ${data.organization}, ${data.jobTitle}, ${data.industry},
            ${data.country}, ${data.goals}::text[], ${data.message ?? null}, ${data.consent}, ${data.source ?? null})
       `;
+      // The request is saved. Emails are best effort and report their own outcome on the row.
+      const { notifyDemoRequest } = await import("@/lib/demo-notify.server");
+      await notifyDemoRequest(sql, data, id);
       return { ok: true };
     } catch (error) {
       console.error("demo_requests insert failed", error);

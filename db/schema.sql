@@ -21,3 +21,9 @@ CREATE TABLE IF NOT EXISTS public.demo_requests (
 
 CREATE INDEX IF NOT EXISTS demo_requests_created_at_idx
   ON public.demo_requests (created_at DESC);
+
+-- Email delivery status, added when the demo form started sending emails.
+-- "Accepted" means the email provider accepted the message; bounces show in the provider dashboard.
+ALTER TABLE public.demo_requests ADD COLUMN IF NOT EXISTS team_notified_at timestamptz;
+ALTER TABLE public.demo_requests ADD COLUMN IF NOT EXISTS acknowledged_at timestamptz;
+ALTER TABLE public.demo_requests ADD COLUMN IF NOT EXISTS email_error text;
