@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { capabilities } from "@/content/capabilities";
 import { industries } from "@/content/industries";
 import { getResources } from "@/lib/cms";
+import { legalPagesPublished } from "@/content/legal";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const origin = new URL(request.url).origin;
         const resources = await getResources();
         const paths = ["/", "/platform", "/solutions", "/resources", "/about", "/readiness", "/demo",
+          ...(legalPagesPublished ? ["/privacy", "/terms"] : []),
           ...capabilities.map((c) => `/platform/${c.id}`),
           ...industries.map((i) => `/solutions/${i.slug}`),
           ...resources.filter((r) => !r.placeholder).map((r) => `/resources/${r.slug}`),

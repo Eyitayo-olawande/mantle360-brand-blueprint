@@ -10,4 +10,8 @@ export const company = {
   headquarters: null as string | null,
   foundingStory: null as string | null,
   leadership: [] as { name: string; role: string }[],
+  // Used by the legal pages (src/content/legal.ts). Confirm each with the business owner and a lawyer.
+  governingLaw: "the Federal Republic of Nigeria",
+  demoRequestRetentionMonths: 24,
+  legalPagesUpdated: "December 19, 2026",
 };
