@@ -80,7 +80,13 @@ echo '17 3 * * * root /usr/local/sbin/mantle360-web-backup.sh' > /etc/cron.d/man
 chmod 644 /etc/cron.d/mantle360-web-backup
 
 echo "6/6 nginx site (tested before reload)"
-install -m 644 "$SRC/nginx-mantle360.conf" "/etc/nginx/sites-available/$SITE"
+# Once certbot has added HTTPS to the site file, never overwrite it: that would drop the certificate
+# settings and the site would answer with another site's certificate. Re-run only on a fresh install.
+if grep -q ssl_certificate "/etc/nginx/sites-available/$SITE" 2>/dev/null; then
+  echo "   site file already has HTTPS from certbot, keeping it"
+else
+  install -m 644 "$SRC/nginx-mantle360.conf" "/etc/nginx/sites-available/$SITE"
+fi
 ln -sfn "/etc/nginx/sites-available/$SITE" "/etc/nginx/sites-enabled/$SITE"
 if nginx -t; then
   systemctl reload nginx
