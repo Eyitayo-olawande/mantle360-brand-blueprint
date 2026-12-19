@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Eyebrow, Section } from "@/components/site/primitives";
-import { cn } from "@/lib/utils";
+import { cn, r2 } from "@/lib/utils";
 
 const steps = [
   {
@@ -35,7 +35,7 @@ const gaps = [
 const C = { x: 300, y: 230 };
 const procs = ["Supplier escalations", "Month-end close", "Quality exceptions", "Vendor contracts", "Shift planning", "Audit preparation"].map((label, i) => {
   const a = ((i * 60 - 60) * Math.PI) / 180;
-  return { label, x: C.x + 190 * Math.cos(a), y: C.y + 165 * Math.sin(a) };
+  return { label, x: r2(C.x + 190 * Math.cos(a)), y: r2(C.y + 165 * Math.sin(a)) };
 });
 const SUCC = { x: 700, y: 230 };
 

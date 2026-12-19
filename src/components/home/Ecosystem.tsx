@@ -3,13 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { capabilities } from "@/content/capabilities";
 import { Eyebrow, Section } from "@/components/site/primitives";
-import { cn } from "@/lib/utils";
+import { cn, r2 } from "@/lib/utils";
 
 const C = 250;
 const R = 180;
 const pos = capabilities.map((_, i) => {
   const a = ((i * 60 - 90) * Math.PI) / 180;
-  return { x: C + R * Math.cos(a), y: C + R * Math.sin(a) };
+  return { x: r2(C + R * Math.cos(a)), y: r2(C + R * Math.sin(a)) };
 });
 
 export function Ecosystem() {

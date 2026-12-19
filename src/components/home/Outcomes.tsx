@@ -1,4 +1,5 @@
 import { Eyebrow, Reveal, Section } from "@/components/site/primitives";
+import { r2 } from "@/lib/utils";
 
 const outcomes = [
   ["Preserve critical institutional knowledge", "A structured library keeps documented guidance accessible beyond an individual tenure."],
@@ -15,7 +16,7 @@ function Glyph({ i }: { i: number }) {
       <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeOpacity="0.35" />
       {Array.from({ length: i + 1 }).map((_, k) => {
         const a = ((k * (360 / (i + 1)) - 90) * Math.PI) / 180;
-        return <circle key={k} cx={20 + 18 * Math.cos(a)} cy={20 + 18 * Math.sin(a)} r="2.5" fill="currentColor" />;
+        return <circle key={k} cx={r2(20 + 18 * Math.cos(a))} cy={r2(20 + 18 * Math.sin(a))} r="2.5" fill="currentColor" />;
       })}
       <circle cx="20" cy="20" r="3" fill="currentColor" />
     </svg>

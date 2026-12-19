@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { r2 } from "@/lib/utils";
 
 // Deterministic layout: scattered start positions and the resolved structure.
 const C = 300;
 const ring = [0, 60, 120, 180, 240, 300].map((d) => {
   const r = ((d - 90) * Math.PI) / 180;
-  return { x: C + 210 * Math.cos(r), y: C + 210 * Math.sin(r) };
+  return { x: r2(C + 210 * Math.cos(r)), y: r2(C + 210 * Math.sin(r)) };
 });
 const inner = [30, 90, 150, 210, 270, 330].map((d) => {
   const r = ((d - 90) * Math.PI) / 180;
-  return { x: C + 118 * Math.cos(r), y: C + 118 * Math.sin(r) };
+  return { x: r2(C + 118 * Math.cos(r)), y: r2(C + 118 * Math.sin(r)) };
 });
 const nodes = [...ring, ...inner, { x: C, y: C }];
 const scatter = [
