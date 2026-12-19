@@ -41,3 +41,6 @@ use the editor.
 - Enterprise availability copy lives in src/content/enterprise.ts and is reused across home and platform pages. Why: keep verified claims consistent.
 - Mobile navigation uses Radix Dialog for focus containment, Escape and focus return. Why: avoid hand-built modal accessibility.
 - The sitemap reads public content through the CMS adapter and excludes draft legal pages and placeholder resources. Why: publish only indexable content.
+- Hosting: the site is self-hosted on a DigitalOcean Droplet (see MANTLE360_WEB_HOSTING.md) and deployed with deploy/droplet/deploy.sh. Lovable is no longer used, so ignore its managed-block rules above. The Droplet is shared with other production sites: only ever add to it, and never upgrade its system Node or touch another site's nginx config, services or databases. Why: owner decision, plus the risk to the other sites.
+- Demo requests are stored in local PostgreSQL (db/schema.sql) and trigger two emails through src/lib/demo-notify.server.ts. The Droplet cannot send SMTP, so email goes through an HTTPS API. Why: DigitalOcean blocks SMTP ports.
+- Legal page text lives in src/content/legal.ts and reads company facts from src/content/company.ts. Why: one place to correct legal facts.

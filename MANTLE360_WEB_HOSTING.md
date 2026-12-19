@@ -1,142 +1,160 @@
-# Mantle360 website: hosting on DigitalOcean
+# Mantle360 website: hosting on the DigitalOcean Droplet
 
-Status: draft plan, written 2026-12-19. Nothing here has been deployed yet.
-Items marked **(verify)** came from search results that conflicted or from third-party sources.
+Status: **live** at https://mantle360.com since 2026-12-19. The demo form saves requests; emails need the setup in section 8 before they are sent. Updated 2026-12-19.
+This replaces the earlier App Platform plan: the domain points at an existing Droplet (`134.209.27.242`), so the site runs there.
 
 ## 1. What is being hosted
 
-- TanStack Start (React 19) app built with Vite and Nitro. It is **server-rendered**, so the host must run Node. It cannot be uploaded as static files.
-- The only stateful feature is the demo request form, which inserts a row into Postgres (`db/schema.sql`).
-- Package manager is Bun (`bun.lock`, `bunfig.toml` with a 24-hour package-age guard).
-- Production build: `NITRO_PRESET=node-server bun run build`, which writes `.output/`. Start it with `node .output/server/index.mjs`. Tested locally on 2026-12-18: pages, sitemap and product images all returned 200.
+- TanStack Start (React 19) app built with Vite and Nitro. It is **server-rendered**, so it needs Node. It cannot be uploaded as static files.
+- One stateful feature: the demo request form, which inserts a row into Postgres (`db/schema.sql`).
+- Build: `NITRO_PRESET=node-server bun run build`, which writes a self-contained `.output/`. Start with `node .output/server/index.mjs`.
 
-## 2. Recommended architecture
+## 2. The server (inspected read-only on 2026-12-19)
 
-```
-Visitors -> mantle360.com (DNS) -> App Platform web service (Node 22) -> Managed PostgreSQL
-                                        |                                   (trusted source: the app)
-                                        +-- GitHub repo, auto-deploy on push
-```
+A **shared production Droplet** (Ubuntu 24.04, 1 vCPU, about 1.9 GiB RAM with 1.2 GiB free, 1 GiB swap, 38 GB free disk, Node 20.20.2, nginx 1.24, certbot, PostgreSQL 16, UFW allowing SSH and nginx only).
 
-| Piece | Choice | Why |
-|---|---|---|
-| App | DigitalOcean App Platform, one web service | HTTPS, domain, GitHub deploys, no server upkeep |
-| Database | Managed PostgreSQL | Chosen by the owner for demo requests |
-| Source | GitHub repo `Eyitayo-olawande/mantle360-brand-blueprint` | Already connected to Lovable |
+It already serves, through nginx with one Let's Encrypt certificate each:
 
-Alternative: a Droplet with Node 22, pm2 and nginx. Cheaper, but you patch the server and renew TLS yourself. Not recommended for a marketing site.
-
-## 3. Cost (verify before committing)
-
-Prices below come from DigitalOcean's docs and third-party pages found on 2026-12-19. The sources disagreed in places, so confirm on the live pricing pages.
-
-| Item | Approx. monthly | Notes |
-|---|---|---|
-| App Platform web service, shared CPU | $5 (512 MiB) to $12 (1 GiB) | [App Platform pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/) lists $5, $10, $12 and $25 tiers. Server-rendered React in 512 MiB may be tight, so start at 1 GiB. |
-| Managed PostgreSQL, smallest node | about $15 (third-party) | [PostgreSQL pricing](https://docs.digitalocean.com/products/databases/postgresql/details/pricing/) defers to a separate page. A [Bytebase comparison](https://www.bytebase.com/blog/postgres-hosting-options-pricing-comparison/) lists $15 for 1 vCPU, 1 GiB, 10 GB. |
-| Bandwidth | included allowance, then about $0.02 per GiB | Plenty for a marketing site |
-| **Rough total** | **about $20 to $30** | |
-
-## 4. Build and run settings
-
-App Platform detects Bun from `bun.lock` and installs Node alongside it. Per the [Bun buildpack docs](https://docs.digitalocean.com/products/app-platform/reference/buildpacks/bun/) and [Node.js buildpack docs](https://docs.digitalocean.com/products/app-platform/reference/buildpacks/nodejs), Node 22.x is the default and `BUN_VERSION` can pin Bun.
-
-| Setting | Value |
+| Site | Backend |
 |---|---|
-| Source branch | see section 6 (branch decision) |
-| Build command | `bun run build` |
-| Run command | `node .output/server/index.mjs` |
-| HTTP port | leave at the platform default and confirm the app listens on `PORT` **(verify)** |
-| Instance size | 1 GiB shared CPU to start |
+| `griermuseum.org`, `cms.griermuseum.org` | Strapi on :1337 (plus a webhook on :9000) |
+| `shares.sunuassurancesnigeria.com` | Node app on :3000 (`sunu-rights.service`) |
+| `sununigeria.mantle360.com` | Institutional Knowledge Platform, Next.js on :4000 |
 
-Draft app spec (not yet tested on DigitalOcean **(verify)**):
+Local Postgres already holds `mantle_control` and `mantle_tenant_sunu`. Ports 3000, 4000, 1337 and 9000 are in use, so the website uses **3100**.
 
-```yaml
-name: mantle360-website
-region: lon            # choose the region closest to your visitors and the database
-services:
-  - name: web
-    github:
-      repo: Eyitayo-olawande/mantle360-brand-blueprint
-      branch: digitalocean-postgres
-      deploy_on_push: true
-    build_command: bun run build
-    run_command: node .output/server/index.mjs
-    instance_size_slug: apps-s-1vcpu-1gb
-    instance_count: 1
-    envs:
-      - key: NITRO_PRESET
-        value: node-server
-        scope: BUILD_TIME
-      - key: FRAME_PROTECTION
-        value: "on"
-        scope: RUN_TIME
-      - key: DATABASE_URL
-        value: ${mantle360-db.DATABASE_URL}
-        scope: RUN_TIME
-        type: SECRET
-databases:
-  - name: mantle360-db
-    engine: PG
-    production: false   # true for a managed cluster; false is the cheaper dev database
+**Rule for this work: only add. Never edit another site's nginx file, database, service or certificate.**
+
+## 3. Architecture
+
+```
+Visitors -> mantle360.com -> nginx (:80/:443, certbot TLS) -> 127.0.0.1:3100 (systemd service, user mantle360)
+                                                                     |
+                                                                     +-> local Postgres, database mantle360_web
 ```
 
-Notes:
-- `NITRO_PRESET=node-server` must be set at **build time**. Without it the build targets Cloudflare, which is the default in `vite.config.ts`.
-- `FRAME_PROTECTION=on` stops other sites framing the website. It is opt-in so Lovable's iframe preview keeps working.
-- `DATABASE_URL` must be a secret. The app requires TLS (`ssl: "require"`).
+| Piece | Value |
+|---|---|
+| App directory | `/var/www/mantle360-website/.output` |
+| Service | `mantle360-web.service`, runs as the unprivileged `mantle360` user |
+| Port | 3100, bound to localhost only |
+| Secrets | `/etc/mantle360-web.env` (`DATABASE_URL`), root-only, mode 600, never in git |
+| Database | `mantle360_web`, role `mantle360_web` with `INSERT` only on `demo_requests` |
+| nginx site | `/etc/nginx/sites-available/mantle360.com` |
+| Backups | nightly `pg_dump`, 14 days kept in `/var/backups/mantle360-web` |
 
-## 5. Database setup
+Design choices:
+- **Insert-only database role.** The website can store demo requests but cannot read them back, so a bug in the site cannot leak leads. Read them as an admin with `sudo -u postgres psql -d mantle360_web`.
+- **Build on your Mac, not the server.** A build on a shared 1 vCPU box could slow the other sites.
+- **nginx overwrites `X-Forwarded-For` and clears `do-connecting-ip` and `cf-connecting-ip`.** The form's rate limit trusts those headers, and on a Droplet a visitor could otherwise forge them to dodge it.
+- **TLS to Postgres is skipped only for localhost.** `src/lib/db-ssl.ts` still requires TLS for any remote database.
 
-1. Create the Postgres cluster in the same region as the app.
-2. Add the app to the cluster's **Trusted Sources**. Add your own IP too if you run the schema from your Mac.
-3. Run `db/schema.sql` once. It uses `CREATE TABLE IF NOT EXISTS`, so repeating it is safe.
-4. Submit a test demo request on the live site and confirm a row appears.
-5. Turn on backups and check the retention period.
+## 4. Files in this repo
 
-The current code connects with TLS but does not verify DigitalOcean's certificate authority. Adding the cluster's CA certificate would tighten this.
+| File | Purpose |
+|---|---|
+| `deploy/droplet/provision-remote.sh` | Run from your Mac: uploads the setup files and runs `provision.sh` |
+| `deploy/droplet/provision.sh` | One-time, idempotent server setup (user, database, service, backups, nginx site) |
+| `deploy/droplet/mantle360-web.service` | systemd unit |
+| `deploy/droplet/nginx-mantle360.conf` | nginx site, HTTP only until certbot adds HTTPS |
+| `deploy/droplet/deploy.sh` | Build locally, rsync `.output/`, restart the service |
+| `db/schema.sql` | The `demo_requests` table |
 
-## 6. Decisions needed
+`provision.sh` tests nginx before reloading and removes the new site again if the test fails, so the other sites stay up.
 
-1. **Which branch deploys.** Work lives on `digitalocean-postgres`. Lovable pushes to `main`. If DigitalOcean deploys `main`, every Lovable edit goes live automatically. If the Postgres change is not merged into `main`, that edit would deploy the old Supabase code and the form would stop saving. Choose one:
-   - Merge `digitalocean-postgres` into `main`, and tell Lovable the form now saves to your own Postgres.
-   - Stop editing in Lovable and treat GitHub as the only source.
-2. **Staging.** Deploy from a branch first and check it on the `.ondigitalocean.app` address before pointing the domain at it.
-3. **Who is notified of demo requests.** Rows go into Postgres silently. Add an email alert to `demo@mantle360.com`, or build a small admin view.
+## 5. Order of work
 
-## 7. Domain cutover
+1. **DNS in Namecheap** (Advanced DNS): `A @ -> 134.209.27.242` and `CNAME www -> mantle360.com.`. Leave the five MX records and the SPF TXT record, which are Namecheap email forwarding for `demo@mantle360.com`. Keep the nameservers on Namecheap BasicDNS. *Status 2026-12-19: not yet live; Namecheap's servers returned nothing for `@` or `www`, so the records were probably unsaved.*
+2. `deploy/droplet/provision-remote.sh`
+3. `deploy/droplet/deploy.sh`
+4. Check on the server: `curl -sI http://127.0.0.1:3100/` and `journalctl -u mantle360-web -n 30`.
+5. Once DNS resolves: `certbot --nginx -d mantle360.com -d www.mantle360.com --redirect` on the server.
+6. Redirect `www` to the bare domain. Add this inside the new HTTPS server block that certbot wrote, as the first line after `server_name`:
+   `if ($host = www.mantle360.com) { return 301 https://mantle360.com$request_uri; }`
+   Then `nginx -t && systemctl reload nginx`.
+7. Test the form once and confirm a row exists:
+   `sudo -u postgres psql -d mantle360_web -c "select created_at, work_email from demo_requests order by created_at desc limit 3"`
 
-The domain is currently managed alongside cPanel hosting, which probably also handles **email**.
+## 6. Decisions made and remaining risks
 
-- Add `mantle360.com` and `www` in the App Platform Domains tab, then create the records it shows (typically a CNAME or A record).
-- **Do not move the whole domain's nameservers** to DigitalOcean unless every existing record, especially MX, SPF, DKIM and DMARC, is copied first. Otherwise email stops working. Changing only the website records at the current DNS host is safer.
-- Lower the TTL a day ahead so a rollback is quick.
-- Keep the old site live until the new one passes the checklist below.
+Decided:
+- **Lovable is no longer used.** GitHub is the only source of truth, and the site is deployed with `deploy/droplet/deploy.sh`. Lovable's old edits can no longer overwrite the Postgres code.
+- **Database:** local PostgreSQL on the Droplet (not Managed Postgres).
+- **Email:** no SMTP from the Droplet (ports 25, 465 and 587 are blocked there). `demo@mantle360.com` becomes a real cPanel mailbox, and the website's automatic emails go out through an HTTPS email API. See section 8.
+- **Node 20 stays on the server for now.** The website runs on it (tested on 20.20.2), and the server also runs the Grier Museum Strapi CMS, the SUNU app and the Institutional Knowledge Platform. Upgrading the system Node could break any of them. Do not upgrade it unless each of those apps has been tested on the new version first, ideally on a copy of the server. If Node 22 is ever wanted for this site alone, install it side by side and point only `mantle360-web.service` at it.
 
-## 8. Pre-launch checklist
+Still open:
+- **Backups are on the same server.** A nightly dump protects against mistakes, not against losing the Droplet. Consider DigitalOcean Droplet backups or copying dumps elsewhere. No backup of the other sites' databases was seen during inspection.
+- **Shared resources.** One vCPU and about 1.2 GiB free. Watch `free -h` after launch.
+- **Legal pages are drafts.** `/privacy` and `/terms` have full text (`src/content/legal.ts`) written from what the site actually does. They are not legal advice and should be reviewed by a lawyer. They stay `noindex` and out of the sitemap until `legalName` is set in `src/content/company.ts`. Confirm these assumptions: the Nigerian governing law, the 24-month retention period for demo requests, the legal entity name and address, and whether registration with the Nigeria Data Protection Commission applies.
+- **Security headers cover pages, not static files. No Content-Security-Policy yet** (needs per-request nonces).
+- **The rate limit is in memory** and applies per process. Fine for one instance.
+- **Fonts load from Google Fonts** (the privacy policy discloses this), and there is no `og:image`, canonical link or structured data yet.
+- **Old Lovable Cloud demo requests** stay in Lovable Cloud. Export them before that backend is switched off.
 
-- [ ] `db/schema.sql` applied and a test request stored
-- [ ] All product screenshots load (they are served from `public/images/product`)
-- [ ] Response headers present (`curl -I https://mantle360.com/`)
-- [ ] Demo form rate limit works (sixth rapid submission is refused)
-- [ ] Real Privacy Policy and Terms text added (currently placeholders marked `noindex`)
-- [ ] Analytics provider chosen, if wanted
-- [ ] Share image (`og:image`), canonical link and structured data added
-- [ ] Fonts self-hosted (currently loaded from Google Fonts)
-- [ ] Email alert for new demo requests
-- [ ] Old Lovable Cloud demo requests exported before that backend is switched off
+## 7. Rollback
 
-## 9. Known limits and risks
+- Site only: `rm /etc/nginx/sites-enabled/mantle360.com && nginx -t && systemctl reload nginx`. The other sites are unaffected.
+- Full removal: also `systemctl disable --now mantle360-web`, remove the unit, `/etc/cron.d/mantle360-web-backup`, `/etc/mantle360-web.env` and `/var/www/mantle360-website`, then drop the `mantle360_web` database and role. Never touch the other sites' files.
 
-- The rate limit counts per running instance in memory. It is fine for one container. Several instances would need a shared store.
-- There is no Content-Security-Policy yet, because it needs per-request nonces.
-- Static files such as images do not carry the security headers. Pages do.
-- `src/start.ts` and `src/integrations/supabase/*` still reference Supabase. They are inert but are Lovable-generated files and were left alone.
-- Lovable's sync can overwrite local changes to files it manages. See `AGENTS.md`.
+## 8. Email
 
-## 10. Sources
+What the code does after a demo request is saved (`src/lib/demo-notify.server.ts`):
+1. Sends a **notification** to `demo@mantle360.com`, with the requester's address as Reply-To.
+2. Sends an **automatic reply** to the visitor, with `demo@mantle360.com` as Reply-To. It contains only fixed wording, their first name and choices from fixed lists, never free text they typed.
+3. Records the outcome on the request's row: `team_notified_at`, `acknowledged_at` and `email_error`. A failed email never loses the request.
 
-- [App Platform pricing](https://docs.digitalocean.com/products/app-platform/details/pricing/)
-- [Managed PostgreSQL pricing](https://docs.digitalocean.com/products/databases/postgresql/details/pricing/)
-- [Bun buildpack on App Platform](https://docs.digitalocean.com/products/app-platform/reference/buildpacks/bun/)
-- [Node.js buildpack on App Platform](https://docs.digitalocean.com/products/app-platform/reference/buildpacks/nodejs)
+Until `RESEND_API_KEY` is set, requests are still saved and the row shows `email_error = "Email is not configured ..."`.
+
+### 8a. Make `demo@mantle360.com` a real cPanel mailbox
+
+Today the five `eforward` MX records and the SPF record belong to Namecheap Email Forwarding. An MX record only controls where mail **sent to** `@mantle360.com` is delivered, so pointing it at your cPanel host gives `demo@` a real mailbox. It does not affect the website.
+
+1. **In cPanel, add the domain** if it is not there yet: Domains, Create A New Domain, `mantle360.com`. Use a separate document root, because the website is not hosted there. Then Email Accounts, Create, `demo@mantle360.com`. Set a strong password and open the mailbox in Webmail once to confirm it works.
+2. **Read the records cPanel wants.** Open Email Deliverability for `mantle360.com` (or ask your host). Note the **MX** record, the **A record** its mail host needs (often `mail.mantle360.com` pointing at the server IP), the **SPF** TXT value, and the **DKIM** TXT record. cPanel lists them because it cannot publish them while DNS is at Namecheap.
+3. **Lower the risk before switching.** Note where Namecheap forwards `demo@` today. Lower the TTL on the MX records to 5 minutes the day before if you can.
+4. **In Namecheap, Domain List, Manage, Advanced DNS:**
+   - In **Mail Settings**, change **Email Forwarding** to **Custom MX**. This is required, because the forwarding option controls the five `eforward` MX records.
+   - Remove the five `eforward` MX records, which Custom MX does for you, and add the cPanel **MX** record from step 2.
+   - Add the **A record** for the mail host if cPanel asks for one.
+   - **Replace** the existing SPF TXT record (`v=spf1 include:spf.efwd.registrar-servers.com ~all`) with the cPanel SPF value. A domain may have only **one** SPF record, so edit it, do not add a second.
+   - Add the cPanel **DKIM** TXT record.
+   - Keep the nameservers on Namecheap BasicDNS, and keep the website records (`A @`, `CNAME www`, `A sununigeria`) untouched.
+5. **Add a DMARC record**, for example `TXT _dmarc` with `v=DMARC1; p=none; rua=mailto:demo@mantle360.com`. Tighten `p=none` later once reports look clean.
+6. **Test.** After a few minutes: send mail from a different account (such as Gmail) to `demo@mantle360.com` and confirm it arrives in cPanel Webmail. Reply to it, and confirm the reply arrives and does not land in spam.
+
+If mail stops working, switch Mail Settings back to Email Forwarding and the old `eforward` records return.
+
+Mail sent while the records change may be delayed. Do the switch at a quiet time.
+
+### 8b. Send the website's automatic emails (Resend)
+
+The website sends through [Resend](https://resend.com/docs/api-reference/emails/send-email)'s HTTPS API. It uses `reply_to` and an `Idempotency-Key` header so a retry cannot send a duplicate. Resend sends from a domain you own, so the domain must be verified, which needs DNS records at Namecheap.
+
+1. Create a Resend account and add the domain `mantle360.com` (Domains, Add Domain). Pick the region nearest London.
+2. Add the DNS records Resend shows, in Namecheap Advanced DNS. They are normally a DKIM TXT on `resend._domainkey` plus an MX and a TXT on the `send` subdomain, which means they do **not** collide with your cPanel MX and SPF at the root. Check each against Resend's screen before saving **(verify)**.
+3. When the domain shows Verified, create an API key limited to sending, ideally restricted to `mantle360.com`.
+4. Put the key on the server without typing it into a chat or shell history:
+   ```bash
+   ssh -t grier-server 'read -rs -p "Resend API key: " k; echo; printf "RESEND_API_KEY=%s\n" "$k" >> /etc/mantle360-web.env && systemctl restart mantle360-web'
+   ```
+   Optional settings in the same file: `EMAIL_FROM` (default `Mantle360 <demo@mantle360.com>`) and `DEMO_NOTIFY_TO` (default `demo@mantle360.com`).
+5. Submit a test request on the live form. Confirm the notification reaches the cPanel mailbox and the automatic reply reaches the test address (check spam too). Then check the row:
+   ```bash
+   ssh grier-server "sudo -u postgres psql -d mantle360_web -c \"select created_at, team_notified_at, acknowledged_at, email_error from demo_requests order by created_at desc limit 5\""
+   ```
+6. Delete the test row afterward.
+
+"Accepted" in the database means Resend accepted the message. Bounces and complaints appear in the Resend dashboard. To list requests whose emails did not go out:
+```sql
+select id, created_at, work_email, email_error from demo_requests
+where team_notified_at is null or acknowledged_at is null order by created_at;
+```
+
+### 8c. Roll out the schema change
+
+The new status columns and grants are applied by re-running the setup script, which is safe to repeat, followed by a deploy:
+```bash
+deploy/droplet/provision-remote.sh
+deploy/droplet/deploy.sh
+```
