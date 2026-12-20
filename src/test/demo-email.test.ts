@@ -79,7 +79,7 @@ describe("sendEmail", () => {
     expect(headers["Authorization"]).toBe("Bearer re_test");
     expect(headers["Idempotency-Key"]).toBe("k1");
     const body = JSON.parse(String(init.body));
-    expect(body).toMatchObject({ from: "Mantle360 <demo@mantle360.com>", to: ["a@example.org"], subject: "Hi", reply_to: "demo@mantle360.com" });
+    expect(body).toMatchObject({ from: "Mantle360 <demo@mail.mantle360.com>", to: ["a@example.org"], subject: "Hi", reply_to: "demo@mantle360.com" });
   });
 
   it("returns an error, not an exception, when the provider rejects or the network fails", async () => {
