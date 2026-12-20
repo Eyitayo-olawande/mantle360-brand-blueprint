@@ -131,14 +131,14 @@ Mail sent while the records change may be delayed. Do the switch at a quiet time
 
 The website sends through [Resend](https://resend.com/docs/api-reference/emails/send-email)'s HTTPS API. It uses `reply_to` and an `Idempotency-Key` header so a retry cannot send a duplicate. Resend sends from a domain you own, so the domain must be verified, which needs DNS records at Namecheap.
 
-1. Create a Resend account and add the domain `mantle360.com` (Domains, Add Domain). Pick the region nearest London.
-2. Add the DNS records Resend shows, in Namecheap Advanced DNS. They are normally a DKIM TXT on `resend._domainkey` plus an MX and a TXT on the `send` subdomain, which means they do **not** collide with your cPanel MX and SPF at the root. Check each against Resend's screen before saving **(verify)**.
-3. When the domain shows Verified, create an API key limited to sending, ideally restricted to `mantle360.com`.
+1. Create a Resend account and add the **subdomain** `mail.mantle360.com` (Domains, Add Domain), not the root domain. Pick Ireland (the nearest to London) and leave receiving off. A subdomain keeps website email separate from people's mail: a spam complaint about one cannot hurt the other, and the root MX stays free for cPanel. Mail is sent from `demo@mail.mantle360.com` with Reply-To `demo@mantle360.com`.
+2. Add the DNS records Resend shows, in Namecheap Advanced DNS. For `mail.mantle360.com` they are a DKIM TXT on `resend._domainkey.mail`, CNAMEs on `rsend.mail` (`rsend-euw1.forge.rmta.net`) and `send.mail` (`send.forge.rmta.net`), and a TXT on `_dmarc` (`v=DMARC1; p=none;`). In Namecheap the Host is the part before `.mantle360.com`. None of them touch the root MX or SPF, so cPanel mail is unaffected. Do **not** switch on Resend receiving for the root domain: it adds an MX at the root that would take over mail for `demo@mantle360.com`.
+3. When the domain shows Verified, create an API key with Sending access, restricted to `mail.mantle360.com`.
 4. Put the key on the server without typing it into a chat or shell history:
    ```bash
    ssh -t grier-server 'read -rs -p "Resend API key: " k; echo; printf "RESEND_API_KEY=%s\n" "$k" >> /etc/mantle360-web.env && systemctl restart mantle360-web'
    ```
-   Optional settings in the same file: `EMAIL_FROM` (default `Mantle360 <demo@mantle360.com>`) and `DEMO_NOTIFY_TO` (default `demo@mantle360.com`).
+   Optional settings in the same file: `EMAIL_FROM` (default `Mantle360 <demo@mail.mantle360.com>`) and `DEMO_NOTIFY_TO` (default `demo@mantle360.com`).
 5. Submit a test request on the live form. Confirm the notification reaches the cPanel mailbox and the automatic reply reaches the test address (check spam too). Then check the row:
    ```bash
    ssh grier-server "sudo -u postgres psql -d mantle360_web -c \"select created_at, team_notified_at, acknowledged_at, email_error from demo_requests order by created_at desc limit 5\""

@@ -17,7 +17,7 @@ export type SendResult = { ok: true; id: string | null } | { ok: false; error: s
 
 type Env = Record<string, string | undefined>;
 
-export const DEFAULT_FROM = "Mantle360 <demo@mantle360.com>";
+export const DEFAULT_FROM = "Mantle360 <demo@mail.mantle360.com>";
 
 export async function sendEmail(
   message: OutgoingEmail,
