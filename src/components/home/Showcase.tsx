@@ -37,16 +37,23 @@ export function Showcase() {
         </p>
       </div>
 
-      <ol aria-label="Knowledge-to-capability journey" className="mt-10 grid gap-4 border-y border-navy/15 py-6 sm:grid-cols-5">
-        {["Document knowledge", "Structure learning", "Assess understanding", "Record accountability", "Review progress"].map((stage, i) => (
-          <li key={stage} className="flex gap-3 text-sm font-semibold text-navy"><span className="font-mono text-xs text-copper-ink">0{i + 1}</span>{stage}</li>
-        ))}
-      </ol>
+      <div className="mt-10 border-y border-navy/15 py-6">
+        <p className="text-label text-muted-foreground">The journey</p>
+        <ol aria-label="Knowledge-to-capability journey" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {["Document knowledge", "Structure learning", "Assess understanding", "Record accountability", "Review progress"].map((stage, i, all) => (
+            <li key={stage} className="flex items-center gap-3 text-sm font-semibold text-navy">
+              {stage}
+              {i < all.length - 1 ? <ArrowRight aria-hidden className="size-4 text-copper-ink" /> : null}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="mt-12 text-sm text-muted-foreground">Select a capability to see its product view.</p>
       <div
         role="tablist"
         aria-label="Explore product capabilities"
         onKeyDown={onKey}
-        className="mt-12 grid grid-cols-2 border-l border-t border-navy/15 sm:grid-cols-3 lg:grid-cols-6"
+        className="mt-3 grid grid-cols-2 border-l border-t border-navy/25 sm:grid-cols-3 lg:grid-cols-6"
       >
         {capabilities.map((c, i) => (
           <button
@@ -60,7 +67,7 @@ export function Showcase() {
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={cn(
-              "min-h-20 border-b border-r border-navy/15 px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary",
+              "min-h-20 border-b border-r border-navy/25 px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary",
               i === active ? "bg-navy text-navy-foreground" : "bg-transparent text-navy hover:bg-card",
             )}
           >
