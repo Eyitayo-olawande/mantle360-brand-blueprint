@@ -6,7 +6,7 @@ import { capabilities } from "@/content/capabilities";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
-const navLink = "whitespace-nowrap text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
+const navLink = "inline-flex min-h-11 items-center whitespace-nowrap text-[0.92rem] font-medium text-foreground/80 transition-colors hover:text-foreground";
 
 export function SiteHeader() {
   const hydrated = useHydrated();

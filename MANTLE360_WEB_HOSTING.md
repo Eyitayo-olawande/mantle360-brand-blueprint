@@ -158,3 +158,15 @@ The new status columns and grants are applied by re-running the setup script, wh
 deploy/droplet/provision-remote.sh
 deploy/droplet/deploy.sh
 ```
+
+## 9. Analytics and compression
+
+**Analytics.** The site counts page views and button clicks itself. There is no third party, no cookie and nothing stored in the browser. The browser sends each event to `/api/event` (`src/routes/api/event.ts`), which accepts only a fixed list of events and writes one JSON line to the service log. A line holds the event name, the page path, optionally the referring website and a few short labels. It holds no IP address, user agent or identifier, and visitors who send Do Not Track or Global Privacy Control are not counted. The privacy policy in `src/content/legal.ts` says this.
+
+To read the numbers, run this on the Droplet (read-only):
+```bash
+ssh grier-server 'bash -s 30' < deploy/droplet/analytics-report.sh
+```
+The argument is the number of days. The journal's retention limits how far back it can go. To use a hosted provider later, change `track()` in `src/lib/analytics.ts` and update the privacy policy first.
+
+**Compression.** nginx only compresses `text/html` by default, so the JavaScript and CSS were sent uncompressed. `deploy/droplet/nginx-mantle360.conf` now sets `gzip_types` for this site only. `provision.sh` does not overwrite an nginx file that already has a certificate, so on the live server add the same `gzip_*` lines inside the HTTPS `server` block of `/etc/nginx/sites-available/mantle360.com` by hand, run `nginx -t`, and then `systemctl reload nginx`. Do not edit `/etc/nginx/nginx.conf`: other sites share it.

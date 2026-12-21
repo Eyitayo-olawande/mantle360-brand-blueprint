@@ -45,7 +45,7 @@ export function Industries() {
                 </li>
               ))}
             </ul>
-            <Link to="/solutions/$industry" params={{ industry: ind.slug }} className="mt-8 inline-flex items-center gap-2 font-semibold text-teal-bright">
+            <Link to="/solutions/$industry" params={{ industry: ind.slug }} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-teal-bright">
               Explore {ind.name.toLowerCase()} <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>

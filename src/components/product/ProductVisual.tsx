@@ -81,7 +81,7 @@ export function ProductVisual({ capability, eager = false, className }: { capabi
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs leading-relaxed text-muted-foreground">
         <span>Actual Mantle360 interface · organization-specific configuration</span>
-        <a href={screen.src} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+        <a href={screen.src} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary hover:underline">
           Full-size screen <ExternalLink aria-hidden className="size-3.5" />
         </a>
       </figcaption>

@@ -79,7 +79,7 @@ export function Ecosystem() {
                 onClick={() => setActive(i)}
                 style={{ left: `${(p.x / 500) * 100}%`, top: `${(p.y / 500) * 100}%` }}
                 className={cn(
-                  "absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border px-4 py-2 text-sm font-semibold transition-all duration-300",
+                  "absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border px-4 py-3 text-sm font-semibold transition-all duration-300",
                   i === active ? "border-copper bg-copper text-navy" : lit ? "border-teal-bright/60 bg-navy-deep text-navy-foreground" : "border-navy-foreground/15 bg-navy-deep text-navy-foreground/60 hover:text-navy-foreground",
                 )}
               >
@@ -102,7 +102,7 @@ export function Ecosystem() {
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "shrink-0 border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+                  "min-h-11 shrink-0 border-b-2 px-3 py-2 text-sm font-medium transition-colors",
                   i === active ? "border-copper text-navy-foreground" : "border-transparent text-navy-foreground/55 hover:text-navy-foreground",
                 )}
               >
@@ -125,7 +125,7 @@ export function Ecosystem() {
                 </div>
               ))}
             </dl>
-            <Link to="/platform/$capability" params={{ capability: cap.id }} className="group mt-10 inline-flex items-center gap-3 font-semibold text-teal-bright">
+            <Link to="/platform/$capability" params={{ capability: cap.id }} className="group mt-6 inline-flex min-h-11 items-center gap-3 font-semibold text-teal-bright">
               Explore {cap.name}
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>

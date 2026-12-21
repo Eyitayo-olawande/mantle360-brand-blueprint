@@ -16,6 +16,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReadinessRouteImport } from './routes/readiness'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiEventRouteImport } from './routes/api/event'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
 import { Route as PlatformCapabilityRouteImport } from './routes/platform/$capability'
 import { Route as ResourcesIndexRouteImport } from './routes/resources/index'
@@ -58,6 +59,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEventRoute = ApiEventRouteImport.update({
+  id: '/api/event',
+  path: '/api/event',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformIndexRoute = PlatformIndexRouteImport.update({
   id: '/platform/',
   path: '/platform/',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/readiness': typeof ReadinessRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/api/event': typeof ApiEventRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/solutions/$industry': typeof SolutionsIndustryRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/readiness': typeof ReadinessRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/api/event': typeof ApiEventRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/solutions/$industry': typeof SolutionsIndustryRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/readiness': typeof ReadinessRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/api/event': typeof ApiEventRoute
   '/platform/$capability': typeof PlatformCapabilityRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/solutions/$industry': typeof SolutionsIndustryRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/readiness'
     | '/sitemap.xml'
     | '/terms'
+    | '/api/event'
     | '/platform/$capability'
     | '/resources/$slug'
     | '/solutions/$industry'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/readiness'
     | '/sitemap.xml'
     | '/terms'
+    | '/api/event'
     | '/platform/$capability'
     | '/resources/$slug'
     | '/solutions/$industry'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/readiness'
     | '/sitemap.xml'
     | '/terms'
+    | '/api/event'
     | '/platform/$capability'
     | '/resources/$slug'
     | '/solutions/$industry'
@@ -191,6 +203,7 @@ export interface RootRouteChildren {
   ReadinessRoute: typeof ReadinessRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ApiEventRoute: typeof ApiEventRoute
   PlatformCapabilityRoute: typeof PlatformCapabilityRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
   SolutionsIndustryRoute: typeof SolutionsIndustryRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/event': {
+      id: '/api/event'
+      path: '/api/event'
+      fullPath: '/api/event'
+      preLoaderRoute: typeof ApiEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform/': {
       id: '/platform/'
       path: '/platform'
@@ -303,6 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReadinessRoute: ReadinessRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ApiEventRoute: ApiEventRoute,
   PlatformCapabilityRoute: PlatformCapabilityRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,
   SolutionsIndustryRoute: SolutionsIndustryRoute,

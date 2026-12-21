@@ -31,7 +31,7 @@ export const privacySections: LegalSection[] = [
     ],
     after: [
       "The readiness assessment runs in your browser. Your answers are not sent to us and are not stored.",
-      "At this time the website does not use advertising cookies or analytics tools. If that changes, we will update this policy before we start.",
+      "The website does not use advertising cookies or third-party analytics, and it does not set cookies or store anything in your browser for analytics. To understand which pages are useful, our own server counts page views and button clicks. Each count records the page, the event and, for a first visit, the website that referred you. It does not record your IP address, browser details or any identifier, and it is not linked to any demonstration request. Visitors whose browser sends Do Not Track or Global Privacy Control are not counted.",
     ],
   },
   {

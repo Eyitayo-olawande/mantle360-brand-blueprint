@@ -93,7 +93,7 @@ export function Showcase() {
               </div>
             ))}
           </dl>
-          <Link to="/platform/$capability" params={{ capability: cap.id }} className="group mt-7 inline-flex items-center gap-3 font-semibold text-primary">
+          <Link to="/platform/$capability" params={{ capability: cap.id }} className="group mt-4 inline-flex min-h-11 items-center gap-3 font-semibold text-primary">
             Explore {cap.name}
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>

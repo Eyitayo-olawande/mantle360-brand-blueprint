@@ -16,19 +16,19 @@ export function SiteFooter() {
             <p className="mt-8 text-sm text-navy-foreground/75">
               Enterprise pricing: <Link to="/demo" className="text-teal-bright underline underline-offset-4">contact us for details</Link>.
             </p>
-            <a href={`mailto:${company.demoEmail}`} className="mt-2 block text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
+            <a href={`mailto:${company.demoEmail}`} className="mt-1 inline-flex min-h-11 items-center text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             <FooterCol title="Platform">
               <FooterLink to="/platform">Overview</FooterLink>
               {capabilities.map((c) => (
-                <li key={c.id}><Link to="/platform/$capability" params={{ capability: c.id }} className="text-navy-foreground/70 hover:text-navy-foreground">{c.name}</Link></li>
+                <li key={c.id}><Link to="/platform/$capability" params={{ capability: c.id }} className="inline-flex min-h-9 items-center text-navy-foreground/70 hover:text-navy-foreground">{c.name}</Link></li>
               ))}
             </FooterCol>
             <FooterCol title="Solutions">
               <FooterLink to="/solutions">All industries</FooterLink>
               {industries.map((i) => (
-                <li key={i.slug}><Link to="/solutions/$industry" params={{ industry: i.slug }} className="text-navy-foreground/70 hover:text-navy-foreground">{i.name}</Link></li>
+                <li key={i.slug}><Link to="/solutions/$industry" params={{ industry: i.slug }} className="inline-flex min-h-9 items-center text-navy-foreground/70 hover:text-navy-foreground">{i.name}</Link></li>
               ))}
             </FooterCol>
             <FooterCol title="Company">
@@ -59,7 +59,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   return (
     <div>
       <p className="text-label text-copper-bright">{title}</p>
-      <ul className="mt-5 space-y-2.5 text-sm">{children}</ul>
+      <ul className="mt-4 space-y-0 text-sm">{children}</ul>
     </div>
   );
 }
@@ -67,7 +67,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ to, children }: { to: "/platform" | "/solutions" | "/about" | "/resources" | "/readiness" | "/demo" | "/privacy" | "/terms"; children: React.ReactNode }) {
   return (
     <li>
-      <Link to={to} className="text-navy-foreground/70 hover:text-navy-foreground">{children}</Link>
+      <Link to={to} className="inline-flex min-h-9 items-center text-navy-foreground/70 hover:text-navy-foreground">{children}</Link>
     </li>
   );
 }

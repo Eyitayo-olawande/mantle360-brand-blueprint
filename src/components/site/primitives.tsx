@@ -53,15 +53,17 @@ export function CtaLink({
   variant = "primary",
   className,
   children,
+  onClick,
   ...props
-}: LinkProps & { variant?: Variant; className?: string; children: ReactNode }) {
+}: LinkProps & { variant?: Variant; className?: string; children: ReactNode; onClick?: () => void }) {
   return (
     <Link
       {...props}
+      onClick={onClick}
       className={cn(
         "group inline-flex min-h-12 items-center gap-3 px-6 text-[0.95rem] font-semibold tracking-tight transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
         variantClass[variant],
-        variant === "ghost" && "min-h-0",
+        variant === "ghost" && "min-h-11",
         className,
       )}
     >

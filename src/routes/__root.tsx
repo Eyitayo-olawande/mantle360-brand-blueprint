@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { company } from "@/content/company";
+import { track } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -89,8 +91,14 @@ const organizationJsonLd = JSON.stringify({
   email: company.demoEmail,
 });
 
+// One canonical address per page: the bare domain, no trailing slash, no query string.
+function canonicalUrl(pathname: string): string {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "";
+  return `${company.siteUrl}${path}`;
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     // Each content route, / included, must still set its own head() for its title and description.
     // og:image and twitter:image here are a deliberate brand-wide default (the logo card): every page
     // without its own preview image shows it. A route can override them with its own.
@@ -120,6 +128,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/images/brand/favicon-32.png", type: "image/png", sizes: "32x32" },
       { rel: "icon", href: "/images/brand/icon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/images/brand/apple-touch-icon.png" },
+      // Not on the 404 page: only the root route matched there, and it must not claim to be the home page.
+      ...(matches.length > 1 ? [{ rel: "canonical", href: canonicalUrl(matches[matches.length - 1]?.pathname ?? "/") }] : []),
       { rel: "sitemap", href: "/sitemap.xml", type: "application/xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -152,6 +162,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useEffect(() => {
+    track("page_view");
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
