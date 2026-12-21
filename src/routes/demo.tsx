@@ -89,7 +89,10 @@ function DemoPage() {
               <li key={t} className="flex gap-4"><Check aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" /><span className="text-navy">{t}</span></li>
             ))}
           </ul>
-          <p className="mt-10 text-sm text-muted-foreground">Prefer email? <a href={`mailto:${company.demoEmail}`} className="font-semibold text-primary">{company.demoEmail}</a></p>
+          <p className="mt-10 text-sm text-muted-foreground">
+            Prefer email? <a href={`mailto:${company.demoEmail}`} onClick={() => track("contact_click", { method: "email", location: "demo-page" })} className="font-semibold text-primary">{company.demoEmail}</a>
+            {company.phone ? <> Or call <a href={company.phoneHref} onClick={() => track("contact_click", { method: "phone", location: "demo-page" })} className="font-semibold text-primary">{company.phone}</a>{company.phoneHours ? `, staffed ${company.phoneHours}` : ""}.</> : null}
+          </p>
         </div>
 
         <div className="lg:col-span-7">

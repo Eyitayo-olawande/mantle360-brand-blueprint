@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { capabilities } from "@/content/capabilities";
 import { industries } from "@/content/industries";
 import { company } from "@/content/company";
+import { track } from "@/lib/analytics";
 import { Logo, LogoMark } from "./Logo";
 
 export function SiteFooter() {
@@ -16,7 +17,19 @@ export function SiteFooter() {
             <p className="mt-8 text-sm text-navy-foreground/75">
               Enterprise pricing: <Link to="/demo" className="text-teal-bright underline underline-offset-4">contact us for details</Link>.
             </p>
-            <a href={`mailto:${company.demoEmail}`} className="mt-1 inline-flex min-h-11 items-center text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
+            <div className="mt-1 flex flex-wrap gap-x-6">
+              <a href={`mailto:${company.demoEmail}`} onClick={() => track("contact_click", { method: "email", location: "footer" })} className="inline-flex min-h-11 items-center text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.demoEmail}</a>
+              {company.phone ? (
+                <a href={company.phoneHref} onClick={() => track("contact_click", { method: "phone", location: "footer" })} className="inline-flex min-h-11 items-center text-sm text-navy-foreground/75 hover:text-navy-foreground">{company.phone}</a>
+              ) : null}
+            </div>
+            {company.phone && company.phoneHours ? <p className="text-xs text-navy-foreground/55">Phone staffed {company.phoneHours}</p> : null}
+            {company.legalName ? (
+              <address className="mt-3 text-sm not-italic leading-relaxed text-navy-foreground/60">
+                {company.name} is a product of {company.legalName}.
+                {company.headquarters ? <><br />{company.headquarters}</> : null}
+              </address>
+            ) : null}
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
             <FooterCol title="Platform">

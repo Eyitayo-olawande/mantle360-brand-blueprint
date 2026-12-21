@@ -1,29 +1,37 @@
 import { useState } from "react";
 import { Eyebrow, Section } from "@/components/site/primitives";
-import { cn, r2 } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const steps = [
   {
     label: "Today",
     title: "An experienced employee holds the knowledge.",
     body: "Adaeze has run operations for fourteen years. Processes, exceptions and supplier relationships all run through her. Much of it was never written down.",
+    status: "Knowledge held by one person",
+    tone: "navy",
   },
   {
     label: "She leaves",
     title: "Adaeze resigns. Her notice period is four weeks.",
     body: "Fourteen years of experience now has a deadline. The handover document is a few pages long.",
+    status: "Four weeks of notice",
+    tone: "copper",
   },
   {
     label: "The gaps",
     title: "Her successor inherits the role, not the knowledge.",
     body: "Undocumented processes, incomplete handovers and hard-to-find guidance leave the successor dependent on guesswork. A single meeting cannot recreate years of context.",
+    status: "Gaps exposed",
+    tone: "copper",
   },
   {
     label: "Connected",
     title: "Structured knowledge gives her successor a foundation.",
     body: "Procedures documented during her tenure, role-specific learning and accessible policies help the successor find guidance and build understanding. The organization still needs conversations, mentoring and a deliberate handover.",
+    status: "Knowledge connected",
+    tone: "teal",
   },
-];
+] as const;
 
 const gaps = [
   "Critical knowledge is undocumented",
@@ -32,19 +40,31 @@ const gaps = [
   "The successor can't find essential guidance",
 ];
 
-const C = { x: 300, y: 230 };
-const procs = ["Supplier escalations", "Month-end close", "Quality exceptions", "Vendor contracts", "Shift planning", "Audit preparation"].map((label, i) => {
-  const a = ((i * 60 - 60) * Math.PI) / 180;
-  return { label, x: r2(C.x + 190 * Math.cos(a)), y: r2(C.y + 165 * Math.sin(a)) };
-});
-const SUCC = { x: 700, y: 230 };
+const areas = ["Supplier escalations", "Month-end close", "Quality exceptions", "Vendor contracts", "Shift planning", "Audit preparation"];
+
+// Diagram geometry (viewBox 700 x 420): person on the left, the six areas of know-how in a column,
+// the successor on the right.
+const PERSON = { x: 84, y: 220 };
+const SUCC = { x: 616, y: 220 };
+const CHIP = { x: 244, w: 212, h: 42, top: 56, gap: 58 };
+const chipY = (i: number) => CHIP.top + i * CHIP.gap;
+const chipMid = (i: number) => chipY(i) + CHIP.h / 2;
+const curve = (x1: number, y1: number, x2: number, y2: number) => `M ${x1} ${y1} C ${x1 + 90} ${y1}, ${x2 - 90} ${y2}, ${x2} ${y2}`;
+
+type ChipState = "held" | "gap" | "connected";
+
+const toneDot = { navy: "bg-navy", copper: "bg-copper", teal: "bg-primary" } as const;
 
 export function ContinuityExperience() {
   const [step, setStep] = useState(0);
-  const s = steps[step] ?? steps[0]!;
-  const left = step >= 1;
-  const fray = step === 1 || step === 2;
+  const s = steps[step] ?? steps[0];
+  const gone = step >= 2;
+  const leaving = step === 1;
   const connected = step === 3;
+  const chipState = (i: number): ChipState => (connected ? "connected" : step === 2 && i % 2 === 0 ? "gap" : "held");
+  const personNote = step === 0 ? "14 years" : leaving ? "Leaves in 4 weeks" : "Has left";
+  const succNote = step === 2 ? "Inherits the role" : connected ? "Has a foundation" : "";
+  const header = ["What Adaeze carries", "What leaves with her", "What the successor inherits", "Organizational knowledge"][step] ?? "";
 
   return (
     <Section tone="mist" labelledBy="continuity-title" className="overflow-hidden">
@@ -54,7 +74,7 @@ export function ContinuityExperience() {
           <h2 id="continuity-title" className="text-h2 mt-6 text-navy">What leaves when someone leaves?</h2>
           <p className="text-lead mt-6 max-w-md text-muted-foreground">Institutional memory needs more than a last-minute handover. Explore an illustrative transition and what structured knowledge capture can preserve.</p>
 
-          <div role="group" aria-label="Scenario steps" className="mt-10 grid grid-cols-4 border border-navy/20">
+          <div role="group" aria-label="Scenario steps" className="mt-10 grid grid-cols-4 border border-navy/25">
             {steps.map((st, i) => (
               <button
                 key={st.label}
@@ -62,11 +82,10 @@ export function ContinuityExperience() {
                 aria-pressed={step === i}
                 onClick={() => setStep(i)}
                 className={cn(
-                  "border-r border-navy/20 px-2 py-3 text-left text-xs font-semibold last:border-r-0 transition-colors sm:px-4 sm:text-sm",
+                  "min-h-12 border-r border-navy/25 px-2 py-3 text-left text-xs font-semibold transition-colors last:border-r-0 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary sm:px-3 sm:text-[0.82rem]",
                   step === i ? (i === 3 ? "bg-primary text-primary-foreground" : "bg-navy text-navy-foreground") : "hover:bg-card",
                 )}
               >
-                <span className="block font-mono text-[10px] opacity-60">0{i + 1}</span>
                 {st.label}
               </button>
             ))}
@@ -80,65 +99,122 @@ export function ContinuityExperience() {
                 {step === 2 ? "Connect the knowledge" : "Continue"} →
               </button>
             ) : (
-              <button type="button" onClick={() => setStep(0)} className="mt-8 text-sm font-semibold text-primary underline underline-offset-4">Replay the scenario</button>
+              <button type="button" onClick={() => setStep(0)} className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">Replay the scenario</button>
             )}
           </div>
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative border border-navy/10 bg-card p-2 sm:p-6">
-            <svg viewBox="0 0 800 460" className="w-full" role="img" aria-label={`Diagram: ${s.title}`}>
-              {/* process links */}
-              {procs.map((p, i) => (
-                <line
-                  key={`l${i}`}
-                  x1={C.x} y1={C.y} x2={p.x} y2={p.y}
-                  strokeWidth={connected ? 1.5 : 1}
-                  strokeDasharray={fray ? "4 8" : "0"}
-                  className={cn("transition-all duration-700", connected ? "stroke-teal" : fray ? "stroke-copper/60" : "stroke-navy/40")}
-                />
-              ))}
-              {/* successor link */}
-              <line x1={C.x} y1={C.y} x2={SUCC.x} y2={SUCC.y} strokeWidth="1.5" strokeDasharray={connected ? "0" : "3 9"}
-                className={cn("transition-all duration-700", connected ? "stroke-teal" : left ? "stroke-navy/20" : "stroke-transparent")} />
+          <div className="overflow-hidden border border-navy/15 bg-card">
+            {/* status bar */}
+            <div className="flex items-center justify-between gap-4 border-b border-navy/10 px-4 py-3 text-xs sm:px-6">
+              <span className="font-semibold text-navy">Operations · Adaeze</span>
+              <span className="flex items-center gap-2 text-muted-foreground">
+                <span aria-hidden className={cn("size-2 rounded-full transition-colors duration-500", toneDot[s.tone])} />
+                {s.status}
+              </span>
+            </div>
 
-              {procs.map((p, i) => (
-                <g key={p.label} className="transition-all duration-700" style={{ opacity: fray && i % 2 === 0 ? 0.45 : 1 }}>
-                  <rect x={p.x - 6} y={p.y - 6} width="12" height="12" className={connected ? "fill-teal" : "fill-navy"} />
-                  <text x={p.x + (p.x > C.x ? 14 : p.x < C.x - 10 ? -14 : 0)} y={p.y + (Math.abs(p.x - C.x) < 10 ? -14 : 4)} textAnchor={p.x > C.x + 10 ? "start" : p.x < C.x - 10 ? "end" : "middle"} className="fill-slate text-[13px]">
-                    {p.label}
-                  </text>
+            {/* desktop and tablet: flow diagram on a dot grid */}
+            <div
+              className="hidden px-2 py-4 sm:block sm:px-4"
+              style={{ backgroundImage: "radial-gradient(color-mix(in oklab, var(--navy) 11%, transparent) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+            >
+              <svg viewBox="0 0 700 420" className="w-full" role="img" aria-label={`Diagram: ${s.title}`}>
+                <text x="350" y="30" textAnchor="middle" className="fill-slate font-mono text-[13px] uppercase tracking-[0.14em]">{header}</text>
+
+                {/* links: person to areas */}
+                {areas.map((a, i) => (
+                  <path
+                    key={`p${a}`}
+                    d={curve(PERSON.x + 38, PERSON.y, CHIP.x, chipMid(i))}
+                    fill="none"
+                    strokeWidth="1.25"
+                    strokeDasharray={leaving ? "4 7" : "0"}
+                    className={cn("transition-all duration-700", gone ? "stroke-navy/10" : leaving ? "stroke-copper/70" : "stroke-navy/35")}
+                  />
+                ))}
+                {/* links: areas to successor */}
+                {areas.map((a, i) => (
+                  <path
+                    key={`s${a}`}
+                    d={curve(CHIP.x + CHIP.w, chipMid(i), SUCC.x - 34, SUCC.y)}
+                    fill="none"
+                    strokeWidth={connected ? 1.75 : 1.25}
+                    strokeDasharray={connected ? "0" : "3 8"}
+                    className={cn("transition-all duration-700", connected ? "stroke-teal" : step === 2 ? "stroke-copper/50" : "stroke-transparent")}
+                  />
+                ))}
+
+                {/* the six areas of know-how */}
+                {areas.map((a, i) => {
+                  const st = chipState(i);
+                  return (
+                    <g key={a} className="transition-all duration-700" style={{ opacity: leaving && i % 2 === 0 ? 0.7 : 1 }}>
+                      <rect
+                        x={CHIP.x} y={chipY(i)} width={CHIP.w} height={CHIP.h}
+                        className={cn("fill-card transition-all duration-700", st === "connected" ? "stroke-teal" : st === "gap" ? "stroke-copper" : "stroke-navy/30")}
+                        strokeWidth={st === "held" ? 1 : 1.5}
+                        strokeDasharray={st === "gap" ? "5 4" : "0"}
+                      />
+                      <rect x={CHIP.x + 14} y={chipMid(i) - 5} width="10" height="10" className={cn("transition-all duration-700", st === "connected" ? "fill-teal" : st === "gap" ? "fill-copper" : "fill-navy")} />
+                      <text x={CHIP.x + 36} y={chipMid(i) + 5} className="fill-navy text-[16px] font-medium">{a}</text>
+                    </g>
+                  );
+                })}
+
+                {/* person */}
+                <g className="transition-opacity duration-700" style={{ opacity: gone ? 0.3 : 1 }}>
+                  <circle cx={PERSON.x} cy={PERSON.y} r="42" fill="none" strokeWidth="1" strokeDasharray={gone ? "4 5" : "0"} className="stroke-navy/40" />
+                  <circle cx={PERSON.x} cy={PERSON.y} r="34" className="fill-navy" />
+                  <circle cx={PERSON.x} cy={PERSON.y - 8} r="9" className="fill-navy-foreground" />
+                  <path d={`M ${PERSON.x - 16} ${PERSON.y + 20} q 16 -22 32 0`} className="fill-navy-foreground" />
                 </g>
-              ))}
+                <text x={PERSON.x} y={PERSON.y + 70} textAnchor="middle" className="fill-navy text-[16px] font-semibold">Adaeze</text>
+                <text x={PERSON.x} y={PERSON.y + 91} textAnchor="middle" className={cn("text-[14px] transition-all duration-700", leaving ? "fill-copper-ink" : "fill-slate")}>{personNote}</text>
 
-              {/* center: person → knowledge base */}
-              <g className="transition-opacity duration-700" style={{ opacity: connected ? 0 : left ? 0.25 : 1 }}>
-                <circle cx={C.x} cy={C.y} r="36" className="fill-navy" />
-                <circle cx={C.x} cy={C.y - 8} r="9" className="fill-navy-foreground" />
-                <path d={`M ${C.x - 16} ${C.y + 20} q 16 -22 32 0`} className="fill-navy-foreground" />
-                <text x={C.x} y={C.y + 60} textAnchor="middle" className="fill-navy text-[13px] font-semibold">{left ? "Adaeze · has left" : "Adaeze · 14 years"}</text>
-              </g>
-              <g className="transition-all duration-700" style={{ opacity: connected ? 1 : 0 }}>
-                <rect x={C.x - 40} y={C.y - 40} width="80" height="80" className="fill-navy" />
-                <rect x={C.x - 48} y={C.y - 48} width="96" height="96" fill="none" className="stroke-copper" strokeWidth="1" />
-                {[0, 1, 2].map((r) => <line key={r} x1={C.x - 22} x2={C.x + 22} y1={C.y - 12 + r * 12} y2={C.y - 12 + r * 12} className="stroke-navy-foreground/70" strokeWidth="2" />)}
-                <text x={C.x} y={C.y + 70} textAnchor="middle" className="fill-navy text-[13px] font-semibold">Organizational knowledge</text>
-              </g>
+                {/* successor */}
+                <g className="transition-opacity duration-700" style={{ opacity: step === 0 ? 0.16 : leaving ? 0.3 : 1 }}>
+                  <circle cx={SUCC.x} cy={SUCC.y} r="34" className={cn("transition-all duration-700", connected ? "fill-teal" : "fill-slate/50")} />
+                  <circle cx={SUCC.x} cy={SUCC.y - 8} r="9" className="fill-card" />
+                  <path d={`M ${SUCC.x - 16} ${SUCC.y + 20} q 16 -22 32 0`} className="fill-card" />
+                  <text x={SUCC.x} y={SUCC.y + 66} textAnchor="middle" className="fill-navy text-[16px] font-semibold">Successor</text>
+                  <text x={SUCC.x} y={SUCC.y + 87} textAnchor="middle" className="fill-slate text-[14px]">{succNote}</text>
+                </g>
+              </svg>
+            </div>
 
-              {/* successor */}
-              <g className="transition-opacity duration-700" style={{ opacity: left ? 1 : 0 }}>
-                <circle cx={SUCC.x} cy={SUCC.y} r="28" className={connected ? "fill-teal" : "fill-slate/40"} />
-                <circle cx={SUCC.x} cy={SUCC.y - 6} r="7" className="fill-card" />
-                <path d={`M ${SUCC.x - 12} ${SUCC.y + 15} q 12 -17 24 0`} className="fill-card" />
-                <text x={SUCC.x} y={SUCC.y + 50} textAnchor="middle" className="fill-navy text-[13px] font-semibold">Successor</text>
-              </g>
-            </svg>
+            {/* phones: the same story as a readable list */}
+            <div className="px-4 py-5 sm:hidden">
+              <p className="text-label text-muted-foreground">{header}</p>
+              <ul className="mt-4 grid gap-2">
+                {areas.map((a, i) => {
+                  const st = chipState(i);
+                  return (
+                    <li
+                      key={a}
+                      className={cn(
+                        "flex items-center gap-3 border bg-card px-3 py-2.5 text-sm font-medium text-navy transition-colors duration-500",
+                        st === "connected" ? "border-primary" : st === "gap" ? "border-dashed border-copper" : "border-navy/25",
+                      )}
+                    >
+                      <span aria-hidden className={cn("size-2.5 shrink-0", st === "connected" ? "bg-primary" : st === "gap" ? "bg-copper" : "bg-navy")} />
+                      {a}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="mt-4 text-sm text-muted-foreground">
+                <span className="font-semibold text-navy">Adaeze:</span> {personNote}
+                {succNote ? <> · <span className="font-semibold text-navy">Successor:</span> {succNote}</> : null}
+              </p>
+            </div>
 
             {step === 2 ? (
-              <ul className="mt-4 grid gap-2 sm:absolute sm:right-6 sm:top-6 sm:mt-0 sm:w-60">
+              <ul className="grid gap-px border-t border-navy/10 bg-navy/10 sm:grid-cols-2">
                 {gaps.map((g, i) => (
-                  <li key={g} className="flex gap-3 border-l-2 border-copper bg-card/95 px-3 py-2 text-sm animate-in fade-in slide-in-from-right-2" style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}>
-                    <span className="font-mono text-xs text-copper-ink">0{i + 1}</span>
+                  <li key={g} className="flex gap-3 bg-card px-4 py-3 text-sm text-navy animate-in fade-in duration-500 sm:px-6" style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}>
+                    <span aria-hidden className="mt-1.5 size-2 shrink-0 bg-copper" />
                     {g}
                   </li>
                 ))}

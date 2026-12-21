@@ -89,6 +89,18 @@ const organizationJsonLd = JSON.stringify({
   logo: `${company.siteUrl}/images/brand/logo.png`,
   slogan: company.tagline,
   email: company.demoEmail,
+  ...(company.phone
+    ? { contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: company.phone, email: company.demoEmail } }
+    : {}),
+  ...(company.legalName
+    ? {
+        parentOrganization: {
+          "@type": "Organization",
+          name: company.legalName,
+          ...(company.headquarters ? { address: { "@type": "PostalAddress", ...company.addressParts } } : {}),
+        },
+      }
+    : {}),
 });
 
 // One canonical address per page: the bare domain, no trailing slash, no query string.

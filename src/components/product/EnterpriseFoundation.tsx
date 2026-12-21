@@ -1,5 +1,15 @@
+import { BarChart3, Building2, KeyRound, Plug, ShieldCheck, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { enterpriseConsiderations } from "@/content/enterprise";
 import { CtaLink, Eyebrow, Section } from "@/components/site/primitives";
+
+const icons: Record<string, LucideIcon> = {
+  "Multi-organization architecture": Building2,
+  "Organizational configuration": SlidersHorizontal,
+  "Access and governance": KeyRound,
+  "Security review": ShieldCheck,
+  "External integrations": Plug,
+  "Reporting and scale": BarChart3,
+};
 
 export function EnterpriseFoundation() {
   return (
@@ -12,13 +22,18 @@ export function EnterpriseFoundation() {
           <CtaLink to="/demo" variant="ghost" className="mt-8">Discuss your requirements</CtaLink>
         </div>
         <dl className="grid gap-x-10 lg:col-span-8 sm:grid-cols-2">
-          {enterpriseConsiderations.map((item, i) => (
-            <div key={item.title} className="border-t border-navy/15 py-6">
-              <span className="font-mono text-xs text-copper-ink" aria-hidden>0{i + 1}</span>
-              <dt className="mt-3 text-xl font-semibold tracking-tight text-navy">{item.title}</dt>
-              <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</dd>
-            </div>
-          ))}
+          {enterpriseConsiderations.map((item) => {
+            const Icon = icons[item.title];
+            return (
+              <div key={item.title} className="border-t border-navy/15 py-7">
+                <dt className="flex items-start gap-3 text-xl font-semibold leading-snug tracking-tight text-navy">
+                  {Icon ? <Icon aria-hidden strokeWidth={1.75} className="mt-1 size-5 shrink-0 text-primary" /> : null}
+                  {item.title}
+                </dt>
+                <dd className="mt-3 text-sm leading-relaxed text-muted-foreground sm:pl-8">{item.body}</dd>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </Section>

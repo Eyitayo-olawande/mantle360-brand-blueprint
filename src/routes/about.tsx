@@ -67,7 +67,8 @@ function AboutPage() {
         <Eyebrow>Contact</Eyebrow>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2">
           <div><dt className="text-label text-muted-foreground">Demonstrations and enquiries</dt><dd className="mt-2 text-xl font-semibold"><a href={`mailto:${company.demoEmail}`} className="text-primary">{company.demoEmail}</a></dd></div>
-          {company.headquarters ? <div><dt className="text-label text-muted-foreground">Headquarters</dt><dd className="mt-2 text-xl font-semibold text-navy">{company.headquarters}</dd></div> : null}
+          {company.phone ? <div><dt className="text-label text-muted-foreground">Telephone</dt><dd className="mt-2 text-xl font-semibold"><a href={company.phoneHref} className="text-primary">{company.phone}</a>{company.phoneHours ? <span className="mt-1 block text-sm font-normal text-muted-foreground">Staffed {company.phoneHours}</span> : null}</dd></div> : null}
+          {company.headquarters ? <div><dt className="text-label text-muted-foreground">{company.legalName ? `Office, ${company.legalName}` : "Office"}</dt><dd className="mt-2 text-xl font-semibold text-navy">{company.headquarters}</dd></div> : null}
         </dl>
       </Section>
       <Closing />

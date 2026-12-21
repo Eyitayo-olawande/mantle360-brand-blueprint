@@ -1,7 +1,7 @@
 // Validation for first-party analytics events. The endpoint accepts a small fixed set of events with
 // short, simple properties, so it cannot be used to write arbitrary text into the server log.
 
-export const ANALYTICS_EVENTS = ["page_view", "cta_click", "demo_request_submitted", "readiness_completed"] as const;
+export const ANALYTICS_EVENTS = ["page_view", "cta_click", "contact_click", "demo_request_submitted", "readiness_completed"] as const;
 
 export type AnalyticsEvent = {
   event: (typeof ANALYTICS_EVENTS)[number];

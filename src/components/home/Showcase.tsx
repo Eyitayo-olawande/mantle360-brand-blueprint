@@ -1,10 +1,21 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { capabilities } from "@/content/capabilities";
+import { capabilities, type CapabilityId } from "@/content/capabilities";
 import { Eyebrow, Section } from "@/components/site/primitives";
 import { ProductVisual } from "@/components/product/ProductVisual";
 import { cn } from "@/lib/utils";
+
+// Where each capability sits in the knowledge-to-capability journey described in the intro above.
+// The tabs run in journey order, so each one carries its step instead of a separate strip.
+const stage: Record<CapabilityId, string> = {
+  knowledge: "Document knowledge",
+  learning: "Structure learning",
+  assessment: "Assess understanding",
+  compliance: "Record accountability",
+  people: "Connect people",
+  insights: "Review progress",
+};
 
 export function Showcase() {
   const [active, setActive] = useState(0);
@@ -37,18 +48,7 @@ export function Showcase() {
         </p>
       </div>
 
-      <div className="mt-10 border-y border-navy/15 py-6">
-        <p className="text-label text-muted-foreground">The journey</p>
-        <ol aria-label="Knowledge-to-capability journey" className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-          {["Document knowledge", "Structure learning", "Assess understanding", "Record accountability", "Review progress"].map((stage, i, all) => (
-            <li key={stage} className="flex items-center gap-3 text-sm font-semibold text-navy">
-              {stage}
-              {i < all.length - 1 ? <ArrowRight aria-hidden className="size-4 text-copper-ink" /> : null}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <p className="mt-12 text-sm text-muted-foreground">Select a capability to see its product view.</p>
+      <p className="mt-12 text-sm text-muted-foreground">Each capability is a step in the journey. Select one to see its product view.</p>
       <div
         role="tablist"
         aria-label="Explore product capabilities"
@@ -71,8 +71,8 @@ export function Showcase() {
               i === active ? "bg-navy text-navy-foreground" : "bg-transparent text-navy hover:bg-card",
             )}
           >
-            <span className={cn("block font-mono text-xs", i === active ? "text-copper-bright" : "text-copper-ink")}>{c.index}</span>
-            <span className="mt-2 block text-sm font-semibold">{c.name}</span>
+            <span className="block text-base font-semibold tracking-tight">{c.name}</span>
+            <span className={cn("mt-1 block text-xs", i === active ? "text-navy-foreground/75" : "text-muted-foreground")}>{stage[c.id]}</span>
           </button>
         ))}
       </div>
@@ -85,7 +85,7 @@ export function Showcase() {
         className="mt-10 grid min-w-0 gap-10 lg:grid-cols-12 lg:gap-12"
       >
         <div key={cap.id} className="min-w-0 animate-in fade-in slide-in-from-bottom-2 duration-500 lg:col-span-4">
-          <p className="text-label text-copper-ink">{cap.index} · {cap.name}</p>
+          <p className="text-label text-copper-ink">{stage[cap.id]}</p>
           <h3 className="text-h3 mt-4 text-navy">{cap.headline}</h3>
           <p className="mt-5 leading-relaxed text-muted-foreground">{cap.does}</p>
           <dl className="mt-8 border-t border-navy/15">

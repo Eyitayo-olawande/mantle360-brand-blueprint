@@ -28,14 +28,14 @@ export function Hero() {
         </div>
       </div>
       <div className="container-site">
-        <div className="grid grid-cols-2 border-t border-border py-6 text-sm text-muted-foreground md:grid-cols-4">
-          {["Preserve knowledge", "Develop people", "Strengthen accountability", "Understand performance"].map((s, i) => (
-            <p key={s} className="flex items-baseline gap-3 py-2">
-              <span className="text-label text-copper-ink">0{i + 1}</span>
-              {s}
-            </p>
+        <ul aria-label="What Mantle360 helps you do" className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-border py-8 md:grid-cols-4">
+          {["Preserve knowledge", "Develop people", "Strengthen accountability", "Understand performance"].map((s) => (
+            <li key={s}>
+              <span aria-hidden className="block h-0.5 w-6 bg-copper" />
+              <span className="mt-3 block font-semibold tracking-tight text-navy">{s}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

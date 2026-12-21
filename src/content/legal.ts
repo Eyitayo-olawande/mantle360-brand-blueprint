@@ -10,7 +10,7 @@ export const legalPagesPublished = company.legalName !== null;
 
 const email = company.demoEmail;
 const operator = company.legalName
-  ? `This website is operated by ${company.legalName}${company.headquarters ? `, ${company.headquarters}` : ""} ("Mantle360", "we" or "us").`
+  ? `This website is operated by ${company.legalName} ("Mantle360", "we" or "us"). Mantle360 is a product of ${company.legalName}.`
   : `This website is operated by Mantle360 ("we" or "us").`;
 const address = company.headquarters ? ` Our address is ${company.headquarters}.` : "";
 

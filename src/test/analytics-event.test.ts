@@ -21,6 +21,10 @@ describe("parseAnalyticsEvent", () => {
     });
   });
 
+  it("accepts contact clicks", () => {
+    expect(ok({ event: "contact_click", path: "/demo", props: { method: "phone", location: "demo-page" } })?.event).toBe("contact_click");
+  });
+
   it("rejects unknown events, query strings and bad shapes", () => {
     expect(ok({ event: "anything_else", path: "/" })).toBeNull();
     expect(ok({ event: "page_view", path: "/demo?email=a@b.co" })).toBeNull();
